@@ -223,7 +223,7 @@ def crear_ansatz_skyrmion(N, R0=6.0, gamma=np.pi):
 	# Devolvemos la configuración inicial lista para graficar o pasar al minimizador.
 	return S
 
-def calcular_energia(S, J=1.0, D=0.3, B=0.06):
+def calcular_energia(S, J=1.0, D=0.3, B=0.06, K=0.1):
     # Vecinos hacia adelante con condiciones de contorno periódicas
     S_der = np.roll(S, shift=-1, axis=0)	# (i + 1, j)
     S_arr = np.roll(S, shift=-1, axis=1)	# (i, j + 1)
@@ -241,9 +241,13 @@ def calcular_energia(S, J=1.0, D=0.3, B=0.06):
     # 3. Zeeman: -B * sum(S_z)
     E_z = -B * np.sum(S[:, :, 2])
 
-    return E_ex + E_dmi + E_z
+	# 4. Anisotropía uniaxial
+    E_anis = -K * np.sum(S[:, :, 2]**2)
 
-def calcular_campo_efectivo(S, J=1.0, D=0.3, B=0.06):
+
+    return E_ex + E_dmi + E_z + E_anis
+
+def calcular_campo_efectivo(S, J=1.0, D=0.3, B=0.06, K=0.1):
 	S_der = np.roll(S, shift=-1, axis=0)	# (i + 1, j)
 	S_izq = np.roll(S, shift=1, axis=0)		# (i - 1, j)
 	S_arr = np.roll(S, shift=-1, axis=1)	# (i, j + 1)
@@ -266,31 +270,35 @@ def calcular_campo_efectivo(S, J=1.0, D=0.3, B=0.06):
 	h_z = np.zeros_like(S)
 	h_z[:, :, 2] = -B
 
-	return h_ex + h_dmi + h_z
+	# 4. Anisotroía
+	h_anis = np.zeros_like(S)
+	h_anis[:, :, 2] = -2 * K * S[:, :, 2]
+
+	return h_ex + h_dmi + h_z + h_anis
 
 def calcular_torque_max(S, h):
 	torque = np.cross(S, h)
 	normas_torque = np.linalg.norm(torque, axis=-1)
 	return np.max(normas_torque)
 
-def minimizar_tablero(S, J=1.0, D=0.3, B=0.06, tol=1e-10, max_barridos=50000):
+def minimizar_tablero(S, J=1.0, D=0.3, B=0.06, K=0.1, tol=1e-10, max_barridos=50000):
 	N = S.shape[0]
 	idx = np.arange(N)
 	I, J_idx = np.meshgrid(idx, idx, indexing="ij")
 	mascara_par = (I + J_idx) % 2 == 0
 	mascara_impar = ~mascara_par
 
-	E_anterior = calcular_energia(S, J=J, D=D, B=B)
+	E_anterior = calcular_energia(S, J=J, D=D, B=B, K=K)
 
 	for barrido in range(1, max_barridos + 1):
 		# Medio barrido 1: actualizamos casillas pares (vecinos impares fijos)
-		h = calcular_campo_efectivo(S, J=J, D=D, B=B)
+		h = calcular_campo_efectivo(S, J=J, D=D, B=B, K=K)
 		norm_h_par = np.linalg.norm(h[mascara_par], axis=-1, keepdims=True)
 		norm_h_par = np.where(norm_h_par == 0.0, 1.0, norm_h_par)
 		S[mascara_par] = -h[mascara_par] / norm_h_par
 
 		# Medio barrido 2: recalculamos h y actualizamos casillas impares (vecinos pares ya actualizados)
-		h = calcular_campo_efectivo(S, J=J, D=D, B=B)
+		h = calcular_campo_efectivo(S, J=J, D=D, B=B, K=K)
 		norm_h_impar = np.linalg.norm(h[mascara_impar], axis=-1, keepdims=True)
 		norm_h_impar = np.where(norm_h_impar == 0.0, 1.0, norm_h_impar)
 		S[mascara_impar] = -h[mascara_impar] / norm_h_impar
@@ -300,9 +308,9 @@ def minimizar_tablero(S, J=1.0, D=0.3, B=0.06, tol=1e-10, max_barridos=50000):
 
 		# Diagnóstico de energía y torque residual cada 100 barridos
 		if barrido % 100 == 0 or barrido == 1:
-			h = calcular_campo_efectivo(S, J=J, D=D, B=B)
+			h = calcular_campo_efectivo(S, J=J, D=D, B=B, K=K)
 			torque_max = calcular_torque_max(S, h)
-			E_actual = calcular_energia(S, J=J, D=D, B=B)
+			E_actual = calcular_energia(S, J=J, D=D, B=B, K=K)
 
 			if E_actual > E_anterior + 1e-12:
 				print(f"Advertencia en barrido {barrido}: la energía subió ({E_anterior:.8f} -> {E_actual:.8f})")
@@ -312,8 +320,8 @@ def minimizar_tablero(S, J=1.0, D=0.3, B=0.06, tol=1e-10, max_barridos=50000):
 				print(f"Convergencia en barrido {barrido} | E = {E_actual:.8f} | torque_max = {torque_max:.2e}")
 				return S, E_actual, torque_max
 
-	h = calcular_campo_efectivo(S, J=J, D=D, B=B)
+	h = calcular_campo_efectivo(S, J=J, D=D, B=B, K=K)
 	torque_max = calcular_torque_max(S, h)
-	E_actual = calcular_energia(S, J=J, D=D, B=B)
+	E_actual = calcular_energia(S, J=J, D=D, B=B, K=K)
 	print(f"Máximo de barridos ({max_barridos}) | E = {E_actual:.8f} | torque_max = {torque_max:.2e}")
 	return S, E_actual, torque_max
