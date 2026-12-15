@@ -13,15 +13,14 @@ gamma = np.pi / 2	# 0.0 = Néel hacia afuera (minimiza la energía cuando D > 0)
 J = 1.0			# Intercambio ferromagnético (fija la escala de energía)
 D = 0.3			# Interacción DMI (equivalente a D/J = 0.3)
 B = 0.06
-K = 0.1			# Anisotropía uniaxial (equivalente a K/J = 0.1)
 
 # 3. Creamos el estado inicial y medimos su energía antes de tocar nada
 S_inicial = crear_ansatz_skyrmion(N, R0=R0, gamma=gamma)
-E_ini = calcular_energia(S_inicial, J=J, D=D, B=B, K=K)
+E_ini = calcular_energia(S_inicial, J=J, D=D, B=B)
 print(f"Energía inicial (ansatz): {E_ini:.6f}")
 
 # 4. Ejecutamos el minimizador pasándole una copia para no pisar el inicial
-S_relajado, E_fin, torque_fin = minimizar_tablero(S_inicial.copy(), J=J, D=D, B=B, K=K, tol=1e-10, max_barridos=20000)
+S_relajado, E_fin, torque_fin = minimizar_tablero(S_inicial.copy(), J=J, D=D, B=B, tol=1e-10, max_barridos=20000)
 
 # 5. Graficamos antes y después para ver qué hizo el minimizador
 
