@@ -15,10 +15,10 @@ N = 64
 J = 1.0
 D = 1.0
 
-R0 = 18  #radio del sky
-gamma = np.pi/2 #helicidad. Estos no hacen nada es para la condición inicial
+R0 = 3 #radio del sky
+gamma = 0 #np.pi #helicidad. Estos no hacen nada es para la condición inicial
 
-B_values = np.arange(0.0, 0.1, 0.02)
+B_values = np.arange(0.3, 1, 0.1)
 
 tol = 1e-8
 max_barridos = 40000
