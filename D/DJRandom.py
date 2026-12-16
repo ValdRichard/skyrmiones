@@ -3,8 +3,8 @@ import numpy as np
 import matplotlib.pyplot as plt
 import csv
 
-from prueba1 import *
-from topologia import *
+from D.SimulacionDeMuestra import *
+from DJ.funcionesTopologia import *
 
 
 # ==========================================

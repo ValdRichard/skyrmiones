@@ -2,9 +2,8 @@
 import numpy as np
 import matplotlib.pyplot as plt
 
-
-from prueba1 import *
-from topologia import *
+from SimulacionDeMuestra import * 
+from DJ.funcionesTopologia import *
 
 
 # ==========================================
@@ -18,7 +17,7 @@ D = 1.0
 R0 = 18  #radio del sky
 gamma = np.pi/2 #helicidad. Estos no hacen nada es para la condición inicial
 
-B_values = np.arange(0.0, 0.1, 0.02)
+B_values = np.arange(0.0, 0.1, 0.1)
 
 tol = 1e-8
 max_barridos = 40000
@@ -125,7 +124,11 @@ plt.show()
 
 import csv
 
-with open("barrido_campo.csv", "w", newline="") as archivo:
+with open(
+    r"Datos",
+    "w",
+    newline=""
+) as archivo:
 
     escritor = csv.DictWriter(
         archivo,

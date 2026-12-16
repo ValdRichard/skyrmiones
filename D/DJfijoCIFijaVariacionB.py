@@ -1,10 +1,11 @@
 
 import numpy as np
 import matplotlib.pyplot as plt
+import sys
+sys.path.append("..")
 
 
-from prueba1 import *
-from topologia import *
+from DJ.funcionesTopologia import *
 
 
 # ==========================================
@@ -15,10 +16,10 @@ N = 64
 J = 1.0
 D = 1.0
 
-R0 = 3  #radio del sky
+R0 = 18  #radio del sky
 gamma = np.pi/2 #helicidad. Estos no hacen nada es para la condición inicial
 
-B_values = np.arange(0.4, 0.8, 0.04)
+B_values = np.arange(0.0, 0.1, 0.1)
 
 tol = 1e-8
 max_barridos = 40000
@@ -28,13 +29,13 @@ max_barridos = 40000
 # 2. ANSATZ INICIAL
 # ==========================================
 
-S_actual = crear_ansatz_skyrmion(
+S_inicial = crear_ansatz_skyrmion(
     N, R0=R0, gamma=gamma
 )
 
 print(
     "Carga topológica inicial:",
-    calcular_carga_topologica(S_actual)
+    calcular_carga_topologica(S_inicial)
 )
 
 
@@ -49,7 +50,7 @@ for B in B_values:
     print(f"\nSimulando B = {B:.4f}")
 
     S_final, E_final, torque_final = minimizar_tablero(
-        S_actual,
+        S_inicial.copy(),
         J=J,
         D=D,
         B=B,
@@ -81,7 +82,6 @@ for B in B_values:
         f"Torque = {torque_final:.2e} | "
         f"Categoría = {categoria}"
     )
-    S_actual = S_final.copy()
 
 
 # ==========================================
@@ -126,7 +126,11 @@ plt.show()
 
 import csv
 
-with open("barrido_campo.csv", "w", newline="") as archivo:
+with open(
+    r"Datos",
+    "w",
+    newline=""
+) as archivo:
 
     escritor = csv.DictWriter(
         archivo,
