@@ -16,8 +16,8 @@ J = 1.0
 
 n_simulaciones = 10
 
-B_min = 0.0
-B_max = 0.5
+b_min = 0.0
+b_max = 1
 
 d_min = 0.0
 d_max = 1.0
@@ -51,14 +51,16 @@ resultados_random = []
 
 for k in range(n_simulaciones):
 
-    B = rng.uniform(B_min, B_max)
+    b = rng.uniform(b_min, b_max)
 
     d = rng.uniform(d_min, d_max)
 
     D = d * J
 
+    B = b * d**2
     print(
         f"\nSimulación {k+1}/{n_simulaciones}"
+        f" | b = {b:.4f}"
         f" | B = {B:.4f}"
         f" | D/J = {d:.4f}"
     )
