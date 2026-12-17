@@ -1,0 +1,43 @@
+\documentclass[11pt, a4paper]{article}
+\input{librerias}
+
+\title{\textbf{\color{navy}Registro de la construcción y procesamiento de datos para el estudio de Skyrmiones magnéticos.}}
+\author{Apunte de la metodología utilizada --- Propuesta de iniciación científica RAFA 2027}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+    Se busca estudiar cómo interactúa un skyrmion mágnetico frente a una impureza. Para ello, se utilizan tres descripciones del mismo sistema:  el cálculo de configuraciones de equilibrio en un modelo de espines clásicos, el potencial efectivo de interacción con un defecto y la dinámica del skyrmion impulsado por una corriente. 
+    
+    En este documento, se registrarán los modelos y métodos utilizados en cada etapa, con su respectivo respaldo teórico y motivación del mismo. Cuando menos, nos servirá para entender lo que hace cada uno y no perder de vista las cosas que se hicieron. Luego, podría ser un buen sitio para consultar en el caso de que se realize un paper, por lo que propongo que vuelquen todo lo que tengan ganas, y si es con referencias mejor. La idea es que este documento sea un registro de lo práctico, de lo que se hace o se puede hacer. Explayarse en cuentas y el significado de cada uno de sus términos lo dejaría para el apunte teórico.
+\end{abstract}
+
+\subsection{Modelo}
+Se considera una red cuadrada bidimensional de constante \(a\) con espines clásicos unitarios \(\mathbf{S}_i\) y la energía
+\begin{equation}
+H = -J \sum_{\langle ij \rangle} \mathbf{S}_i \cdot \mathbf{S}_j + \sum_{\langle ij \rangle} \mathbf{D}_{ij} \cdot (\mathbf{S}_i \times \mathbf{S}_j) - K \sum_i (S_i^z)^2 - B \sum_i S_i^z, \qquad |\mathbf{S}_i| = 1.
+\label{eq1}
+\end{equation}
+Para DMI interfacial \(\mathbf{D}_{ij} = D \ \hat{r}_{ij}\), la textura es de tipo \textit{Néel}. Para DMI de volumen \(\mathbf{D}_{ij} = D \ (\hat{z} \times \hat{r}_{ij})\), la textura es tipo \textit{Bloch}.
+
+Un skyrmion es una solución localizada que no puede deformarse de manera continua en el estado uniforme, caracterizado por su quiralidad escalar
+\begin{equation}
+Q = \frac{1}{4\pi} \int \mathbf{m} \cdot (\partial_x \mathbf{m} \times \partial_y \mathbf{m}) \, dx \, dy,
+\label{eq2}
+\end{equation}
+que cuenta cuántas veces la magnetización recubre la esfera de orientaciones y vale \(\pm 1\) para un skyrmion aislado en un fondo uniforme.
+
+\subsection{Etapa 1. Estabilidad de un skyrmion aislado en la red}
+
+En busca de obtener un mínimo local del hamiltoniano \eqref{eq1}, cuando \(K = 0\) (no me acuerdo en qué condiciones esto era válido) es posible aislar la dependencia energética de un espín arbitrario \(\mathbf{S}_j\), manteniendo fijos todos los demás sitios de la red. El mínimo respecto de ese espín vendrá dado por 
+\begin{equation}
+    \mathbf{S}_j = -\frac{\mathbf{h}_j}{h_j} \,
+\end{equation}
+donde \(\mathbf{h}_j = \frac{\partial H}{\partial \mathbf{S}_j}\).
+
+Se utilizó una grilla de 64 x 64, 
+
+\end{document}

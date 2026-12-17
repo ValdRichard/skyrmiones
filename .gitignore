@@ -1,1 +1,27 @@
 __pycache__/
+# Archivos auxiliares básicos de LaTeX
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.synctex(busy)
+
+# Bibliografía e índices
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*.idx
+*.ilg
+*.ind
+
+# Paquetes específicos (hyperref, beamer, minted, etc.)
+*.nav
+*.snm
+*.vrb
+_minted-*/

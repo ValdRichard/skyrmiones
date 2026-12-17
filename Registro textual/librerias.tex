@@ -1,0 +1,54 @@
+% --- Codificación e idioma ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\addto\captionsspanish{\renewcommand{\tablename}{Tabla}}
+
+% --- Geometría de página ---
+% (Dejé 25mm; si preferís el margen de 2cm, cambiá el valor acá)
+\usepackage[a4paper, margin=25mm]{geometry}
+
+% --- Fuentes y Matemática ---
+\usepackage{amsmath, amssymb, bm, upgreek}
+\usepackage{mathptmx} % Fuente Times New Roman
+
+% --- Gráficos y Tablas ---
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{wrapfig}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{tabularx}
+\captionsetup{font=small}
+
+% --- Formato y Herramientas ---
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{siunitx}
+\usepackage{authblk} % Afiliaciones de autores
+
+% --- Colores personalizados ---
+\definecolor{navy}{RGB}{22, 56, 99}
+
+% --- Bibliografía ---
+\usepackage[backend=biber, sorting=none]{biblatex}
+\addbibresource{bibliografia.bib}
+
+% --- Hyperlinks (siempre conviene cargarlo al final) ---
+\usepackage{url}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=navy,
+    filecolor=magenta,
+    urlcolor=navy,
+}
+
+% --- Comandos personalizados ---
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\braket}[2]{\langle #1 \mid #2 \rangle}
+\newcommand{\cg}[6]{\langle #1, #2; #3, #4 \mid #5, #6 \rangle}
+\newcommand{\tensor}[3]{\left[#1 \otimes #2\right]^{(#3)}}
