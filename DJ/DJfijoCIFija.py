@@ -3,7 +3,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 from SimulacionDeMuestra import * 
-from DJ.funcionesTopologia import *
+from funcionesTopologia import *
 
 
 # ==========================================
