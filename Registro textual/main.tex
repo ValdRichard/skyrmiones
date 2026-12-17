@@ -1,0 +1,539 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage[a4paper, margin=2cm]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+
+\definecolor{navy}{RGB}{22, 56, 99}
+
+% Comandos personalizados de tu plantilla
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\braket}[2]{\langle #1 \mid #2 \rangle}
+\newcommand{\cg}[6]{\langle #1, #2; #3, #4 \mid #5, #6 \rangle}
+\newcommand{\tensor}[3]{\left[#1 \otimes #2\right]^{(#3)}}
+
+\usepackage[colorlinks=true, linkcolor=navy, urlcolor=navy]{hyperref}
+
+\title{\textbf{\color{navy}Resumen de Skyrmions Magnéticos:\\Modelo Discreto, Límite Continuo y Topología}}
+\author{Apunte teórico --- Propuesta de iniciación científica RAFA 2027}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section{Origen físico del momento magnético y naturaleza del espín}
+
+En los modelos de magnetismo en materia condensada, los grados de libertad magnéticos localizados en cada sitio $i$ de una red cristalina se representan mediante vectores unitarios $\mathbf{S}_i$ ($|\mathbf{S}_i|=1$) denominados \emph{espines clásicos}. Para justificar esta descripción desde primeros principios, es necesario responder tres cuestiones fundamentales: por qué no se denominan ``momentos polares'', de dónde surge el momento magnético asociado al espín, y por qué la contribución orbital desaparece en los materiales magnéticos habituales.
+
+\subsection{Momento magnético orbital y simetría: vector axial frente a vector polar}
+
+En electromagnetismo clásico, el momento dipolar magnético $\boldsymbol{\mu}$ de una distribución estacionaria de densidad de corriente $\mathbf{j}(\mathbf{r})$ se define mediante un producto vectorial:
+\begin{equation}
+\boldsymbol{\mu} = \frac{1}{2} \int \mathbf{r} \times \mathbf{j}(\mathbf{r}) \, d^3r.
+\end{equation}
+Para un electrón de carga $q = -e$ (con $e > 0$) y masa $m_e$ que se desplaza con velocidad $\mathbf{v}$, la densidad de corriente puntual es $\mathbf{j}(\mathbf{r}) = -e\mathbf{v}\,\delta(\mathbf{r} - \mathbf{r}_e)$. Al integrar, emerge directamente el momento angular orbital $\mathbf{L} = \mathbf{r}_e \times (m_e\mathbf{v})$:
+\begin{equation}
+\boldsymbol{\mu}_L = -\frac{e}{2}(\mathbf{r}_e \times \mathbf{v}) = -\frac{e}{2m_e}\mathbf{L} = -\mu_B \frac{\mathbf{L}}{\hbar},
+\label{eq:mu_orbital}
+\end{equation}
+donde $\mu_B = \frac{e\hbar}{2m_e}$ es el magnetón de Bohr.
+
+Desde el punto de vista de las simetrías espaciales, un momento dipolar eléctrico $\mathbf{p} = q\mathbf{d}$ es un \textbf{vector polar} (o vector verdadero): bajo una inversión espacial o transformación de paridad ($\mathbf{r} \to -\mathbf{r}$), cambia de signo ($\mathbf{p} \to -\mathbf{p}$). Por el contrario, tanto el momento angular $\mathbf{L} = \mathbf{r} \times \mathbf{p}$ como el momento magnético $\boldsymbol{\mu}$ son \textbf{vectores axiales} (o pseudovectores): bajo inversión espacial no cambian de signo ($\mathbf{r} \to -\mathbf{r}$ y $\mathbf{p} \to -\mathbf{p}$ implican $\boldsymbol{\mu} \to +\boldsymbol{\mu}$). Denominar ``momentos polares'' a los momentos magnéticos confundiría objetos con leyes de transformación opuestas bajo paridad.
+
+\subsection{¿De dónde sale el momento magnético del espín? Ecuación de Dirac y límite de Pauli}
+
+En la mecánica cuántica no relativista de Schrödinger, el espín se introduce de manera fenomenológica como un grado de libertad interno sin trayectoria espacial $\mathbf{r}\times\mathbf{p}$, por lo que no resulta evidente por qué debería portar un momento dipolar magnético ni por qué su factor giromagnético vale $g_s \approx 2$. Este resultado emerge de forma natural de la \textbf{mecánica cuántica relativista} a través de la ecuación de Dirac.
+
+Un electrón relativista en presencia de un potencial escalar $\phi(\mathbf{r})$ y un potencial vector $\mathbf{A}(\mathbf{r})$ se describe mediante el acoplamiento mínimo $\hat{\mathbf{p}} \to \hat{\boldsymbol{\pi}} \equiv \hat{\mathbf{p}} - q\mathbf{A} = \hat{\mathbf{p}} + e\mathbf{A}$ y $E \to E + e\phi$. La ecuación de Dirac estacionaria para el biespinor $\Psi = \binom{\varphi}{\chi}$ (donde $\varphi$ y $\chi$ son espinores de dos componentes) se escribe en forma matricial por bloques como:
+\begin{equation}
+\begin{pmatrix}
+m_e c^2 - e\phi & c\,\boldsymbol{\sigma}\cdot\hat{\boldsymbol{\pi}} \\
+c\,\boldsymbol{\sigma}\cdot\hat{\boldsymbol{\pi}} & -m_e c^2 - e\phi
+\end{pmatrix}
+\begin{pmatrix}
+\varphi \\ \chi
+\end{pmatrix}
+= E
+\begin{pmatrix}
+\varphi \\ \chi
+\end{pmatrix},
+\end{equation}
+donde $\boldsymbol{\sigma} = (\sigma_x, \sigma_y, \sigma_z)$ es el vector de matrices de Pauli. Desglosando el sistema en dos ecuaciones acopladas y escribiendo la energía total como $E = m_e c^2 + \mathcal{E}$, se obtiene:
+\begin{align}
+(c\,\boldsymbol{\sigma}\cdot\hat{\boldsymbol{\pi}})\chi &= (\mathcal{E} + e\phi)\varphi, \label{eq:dirac_sup}\\
+(c\,\boldsymbol{\sigma}\cdot\hat{\boldsymbol{\pi}})\varphi &= (\mathcal{E} + e\phi + 2m_e c^2)\chi. \label{eq:dirac_inf}
+\end{align}
+En el régimen no relativista ($|\mathcal{E} + e\phi| \ll 2m_e c^2$), la ecuación \eqref{eq:dirac_inf} permite despejar la componente pequeña $\chi$ a orden dominante en $1/c$:
+\begin{equation}
+\chi \simeq \frac{\boldsymbol{\sigma}\cdot\hat{\boldsymbol{\pi}}}{2m_e c}\varphi.
+\end{equation}
+Sustituyendo esta expresión en \eqref{eq:dirac_sup}, se obtiene la \textbf{ecuación de Pauli} para el espinor de dos componentes $\varphi$:
+\begin{equation}
+\hat{H}_{\text{Pauli}}\varphi = \left[\frac{(\boldsymbol{\sigma}\cdot\hat{\boldsymbol{\pi}})^2}{2m_e} - e\phi\right]\varphi = \mathcal{E}\varphi.
+\label{eq:pauli_ham}
+\end{equation}
+Para desarrollar el numerador cinético, empleamos la identidad algebraica de las matrices de Pauli $(\boldsymbol{\sigma}\cdot\mathbf{a})(\boldsymbol{\sigma}\cdot\mathbf{b}) = (\mathbf{a}\cdot\mathbf{b})\mathbb{I}_2 + i\,\boldsymbol{\sigma}\cdot(\mathbf{a}\times\mathbf{b})$ con $\mathbf{a} = \mathbf{b} = \hat{\boldsymbol{\pi}}$:
+\begin{equation}
+(\boldsymbol{\sigma}\cdot\hat{\boldsymbol{\pi}})^2 = \hat{\boldsymbol{\pi}}^2 + i\,\boldsymbol{\sigma}\cdot(\hat{\boldsymbol{\pi}}\times\hat{\boldsymbol{\pi}}).
+\end{equation}
+Como el momento cinético $\hat{\boldsymbol{\pi}} = -i\hbar\nabla + e\mathbf{A}$ no conmuta consigo mismo cuando $\mathbf{B} = \nabla \times \mathbf{A} \neq \mathbf{0}$, al actuar sobre una función de onda $\varphi(\mathbf{r})$ resulta:
+\begin{align}
+(\hat{\boldsymbol{\pi}}\times\hat{\boldsymbol{\pi}})\varphi &= (-i\hbar\nabla + e\mathbf{A}) \times (-i\hbar\nabla + e\mathbf{A})\varphi \nonumber\\
+&= -i\hbar e \left[\nabla\times(\mathbf{A}\varphi) + \mathbf{A}\times(\nabla\varphi)\right] \nonumber\\
+&= -i\hbar e \left[(\nabla\times\mathbf{A})\varphi - \mathbf{A}\times(\nabla\varphi) + \mathbf{A}\times(\nabla\varphi)\right] = -i\hbar e\,\mathbf{B}\,\varphi.
+\end{align}
+Por lo tanto, el producto $(\boldsymbol{\sigma}\cdot\hat{\boldsymbol{\pi}})^2$ adquiere un término adicional proporcional al campo magnético:
+\begin{equation}
+(\boldsymbol{\sigma}\cdot\hat{\boldsymbol{\pi}})^2 = (\hat{\mathbf{p}} + e\mathbf{A})^2 + i\,\boldsymbol{\sigma}\cdot(-i\hbar e\,\mathbf{B}) = (\hat{\mathbf{p}} + e\mathbf{A})^2 + e\hbar\,\boldsymbol{\sigma}\cdot\mathbf{B}.
+\end{equation}
+Reemplazando en \eqref{eq:pauli_ham} y recordando que el operador de espín del electrón es $\hat{\mathbf{S}} = \frac{\hbar}{2}\boldsymbol{\sigma}$ (es decir, $\boldsymbol{\sigma} = \frac{2}{\hbar}\hat{\mathbf{S}}$) y que $\mu_B = \frac{e\hbar}{2m_e}$, el Hamiltoniano de Pauli queda:
+\begin{equation}
+\hat{H}_{\text{Pauli}} = \frac{(\hat{\mathbf{p}} + e\mathbf{A})^2}{2m_e} - e\phi + \frac{e\hbar}{2m_e}\boldsymbol{\sigma}\cdot\mathbf{B} = \frac{(\hat{\mathbf{p}} + e\mathbf{A})^2}{2m_e} - e\phi + 2\mu_B \frac{\hat{\mathbf{S}}}{\hbar}\cdot\mathbf{B}.
+\end{equation}
+Si además elegimos el gauge simétrico $\mathbf{A} = \frac{1}{2}(\mathbf{B}\times\mathbf{r})$ para un campo uniforme $\mathbf{B}$ y desarrollamos el término lineal en $\mathbf{A}$ dentro de $(\hat{\mathbf{p}} + e\mathbf{A})^2/(2m_e)$, recuperamos el acoplamiento orbital $\frac{\mu_B}{\hbar}\hat{\mathbf{L}}\cdot\mathbf{B}$. Comparando la energía de interacción magnética completa con la forma general de Zeeman $\hat{H}_Z = -\hat{\boldsymbol{\mu}}\cdot\mathbf{B}$:
+\begin{equation}
+\hat{H}_Z = \frac{\mu_B}{\hbar}\left(\hat{\mathbf{L}} + g_s \hat{\mathbf{S}}\right)\cdot\mathbf{B} = -\hat{\boldsymbol{\mu}}\cdot\mathbf{B},
+\end{equation}
+se deduce directamente que el espín electrónico porta un momento magnético intrínseco dado por:
+\begin{equation}
+\hat{\boldsymbol{\mu}}_S = -g_s \mu_B \frac{\hat{\mathbf{S}}}{\hbar}, \qquad \text{con } g_s = 2
+\label{eq:mu_spin}
+\end{equation}
+(las correcciones radiativas de la electrodinámica cuántica modifican ligeramente este valor a $g_s \approx 2.0023$). En consecuencia, el operador de momento magnético total de un electrón en un átomo es:
+\begin{equation}
+\hat{\boldsymbol{\mu}} = -\frac{\mu_B}{\hbar}\left(\hat{\mathbf{L}} + g_s \hat{\mathbf{S}}\right).
+\label{eq:mu_total}
+\end{equation}
+Obsérvese que, al ser $g_s \approx 2 \neq 1$, el operador $\hat{\boldsymbol{\mu}}$ \textbf{no} es colineal con el momento angular total $\hat{\mathbf{J}}_{\text{ang}} = \hat{\mathbf{L}} + \hat{\mathbf{S}}$.
+
+\section{Congelamiento orbital (\emph{quenching}) en sólidos}
+
+En un átomo aislado, el potencial electrostático es central ($V(r)$), de modo que $[\hat{H}_0, \hat{\mathbf{L}}] = 0$ y los niveles orbitales poseen degeneración $(2l+1)$. Al incluir el acoplamiento espín-órbita $\lambda_{\text{SO}}\,\hat{\mathbf{L}}\cdot\hat{\mathbf{S}}$, ambos momentos angulares se acoplan y el buen número cuántico pasa a ser $\mathbf{J}_{\text{ang}} = \mathbf{L} + \mathbf{S}$.
+
+Sin embargo, cuando el átomo magnético forma parte de un sólido cristalino (como ocurre en los metales de transición $3d$: Fe, Co, Ni o Mn), cada ion siente el campo electrostático no esférico producido por los átomos vecinos, denominado \textbf{campo cristalino} $\hat{V}_{\text{crist}}$. En los metales $3d$, la escala de energía del campo cristalino ($\Delta_{\text{CF}} \sim 1\text{--}2\text{ eV}$) es dos órdenes de magnitud mayor que la del acoplamiento espín-órbita ($\lambda_{\text{SO}} \sim 10\text{--}50\text{ meV}$). En un entorno de baja simetría, $\hat{V}_{\text{crist}}$ rompe completamente la degeneración orbital en estados espaciales no degenerados $\ket{\psi_n}$.
+
+Como $\hat{V}_{\text{crist}}$ es un potencial puramente electrostático, es invariante bajo inversión temporal ($\hat{\Theta}\hat{V}_{\text{crist}}\hat{\Theta}^{-1} = \hat{V}_{\text{crist}}$). Para cualquier autoestado orbital no degenerado $\ket{\psi_0}$, su función de onda espacial $\psi_0(\mathbf{r})$ puede elegirse estrictamente real. Dado que el operador $\hat{\mathbf{L}} = -i\hbar(\mathbf{r}\times\nabla)$ es hermítico y puramente imaginario (o equivalentemente $\hat{\Theta}\hat{\mathbf{L}}\hat{\Theta}^{-1} = -\hat{\mathbf{L}}$), el valor esperado de cualquier componente orbital en dicho estado cumple:
+\begin{equation}
+\bra{\psi_0}\hat{\mathbf{L}}\ket{\psi_0} = \int \psi_0^*(\mathbf{r})\,\left[-i\hbar(\mathbf{r}\times\nabla)\right]\psi_0(\mathbf{r})\,d^3r = 0,
+\end{equation}
+ya que la integral de un operador imaginario sobre una función real es imaginaria pura, mientras que por hermiticidad su valor esperado debe ser real.
+
+Este fenómeno se conoce como \textbf{congelamiento orbital} (\emph{orbital quenching}). Físicamente, el campo cristalino fija la orientación de los orbitales a la red mucho antes de que el espín pueda acoplarse con ellos, por lo que $\mathbf{J}_{\text{ang}} = \mathbf{L} + \mathbf{S}$ deja de ser un buen número cuántico. El acoplamiento espín-órbita actúa únicamente como una perturbación pequeña de segundo orden (que desplaza levemente el factor $g$ de $2$ a $\approx 2.1$ e induce la anisotropía magnetocristalina $K$ y la interacción de Dzyaloshinskii-Moriya $D$). De acuerdo con \eqref{eq:mu_total}, el momento magnético atómico queda determinado casi exclusivamente por el espín:
+\begin{equation}
+\hat{\boldsymbol{\mu}}_i \simeq -g\mu_B \frac{\hat{\mathbf{S}}_i}{\hbar}.
+\end{equation}
+Por esta razón, en física de la materia condensada se denomina directamente ``espín'' al grado de libertad magnético localizado en cada sitio $i$.
+
+\section{Del operador cuántico $\hat{\mathbf{S}}_i$ al espín clásico unitario $\mathbf{S}_i$}
+
+En la descripción cuántica microscópica, en cada sitio $i$ de la red reside un operador vectorial $\hat{\mathbf{S}}_i = (\hat{S}_i^x, \hat{S}_i^y, \hat{S}_i^z)$ que satisface $\hat{\mathbf{S}}_i^2 = \hbar^2 S(S+1)$ y el álgebra de conmutación:
+\begin{equation}
+[\hat{S}_i^\alpha, \hat{S}_j^\beta] = i\hbar\,\delta_{ij}\,\epsilon^{\alpha\beta\gamma}\hat{S}_i^\gamma,
+\end{equation}
+donde $S \in \{\frac{1}{2}, 1, \frac{3}{2}, \dots\}$ es el número cuántico de espín del sitio. El paso de estos operadores a vectores clásicos unitarios $\mathbf{S}_i \in \mathbb{R}^3$ con $|\mathbf{S}_i| = 1$ se fundamenta en tres pasos sucesivos.
+
+\subsection{Normalización del operador y límite clásico ($S \to \infty$ frente a \emph{coarse-graining})}
+
+Definimos el \textbf{operador de espín normalizado} adimensional en el sitio $i$:
+\begin{equation}
+\hat{\mathbf{s}}_i \equiv \frac{\hat{\mathbf{S}}_i}{\hbar S}.
+\end{equation}
+Su norma al cuadrado es $\hat{\mathbf{s}}_i^2 = \frac{S(S+1)}{S^2} = 1 + \frac{1}{S}$, y el conmutador entre dos de sus componentes resulta:
+\begin{equation}
+[\hat{s}_i^x, \hat{s}_i^y] = \left[\frac{\hat{S}_i^x}{\hbar S}, \frac{\hat{S}_i^y}{\hbar S}\right] = \frac{i\hbar\,\hat{S}_i^z}{\hbar^2 S^2} = \frac{i}{S}\left(\frac{\hat{S}_i^z}{\hbar S}\right) = \frac{i}{S}\,\hat{s}_i^z.
+\label{eq:conmutador_normalizado}
+\end{equation}
+El factor $1/S$ controla la magnitud de las fluctuaciones cuánticas no conmutativas. En el límite $S \to \infty$, el conmutador tiende a cero y $\hat{\mathbf{s}}_i^2 \to 1$, de modo que las componentes de $\hat{\mathbf{s}}_i$ conmutan entre sí y se comportan como variables clásicas continuas sobre la esfera unidad $S^2$. Este límite se interpreta en dos niveles complementarios:
+\begin{enumerate}
+    \item \textbf{Límite asintótico formal (nivel atomístico):} En un modelo donde cada sitio $i$ corresponde a un átomo individual (por ejemplo, $S=1$ o $S=2$ para Fe), tomar $S \to \infty$ es un límite semiclásico formal (análogo a $\hbar \to 0$) en el cual se desprecian las correcciones cuánticas de orden $1/S$.
+    \item \textbf{Promedio espacial o \emph{coarse-graining} (nivel micromagnético):} Cuando se agrupa un bloque mesoscópico de $N_{\text{celda}}$ átomos vecinos dentro del cual el intercambio ferromagnético mantiene todos los espines casi paralelos, el operador de espín total de la celda es $\hat{\mathbf{S}}_{\text{bloque}} = \sum_{k=1}^{N_{\text{celda}}} \hat{\mathbf{S}}_k$. Al estar alineados, el número cuántico efectivo del bloque es $S_{\text{bloque}} \approx N_{\text{celda}}\,S_{\text{átomo}}$. Para una celda con miles de átomos, $S_{\text{bloque}} \gg 1$, por lo que el conmutador \eqref{eq:conmutador_normalizado} de la magnetización normalizada de la celda decae como $1/(N_{\text{celda}}S_{\text{átomo}}) \to 0$.
+\end{enumerate}
+
+Para que la energía del sistema permanezca finita al tomar $S \to \infty$, las constantes de acoplamiento del Hamiltoniano cuántico deben reescalarse. Por ejemplo, en el término de intercambio de Heisenberg:
+\begin{equation}
+\hat{H}_{\text{inter}} = -J_{\text{cuántico}} \sum_{\langle ij \rangle} \hat{\mathbf{S}}_i \cdot \hat{\mathbf{S}}_j = -\left(J_{\text{cuántico}} \hbar^2 S^2\right) \sum_{\langle ij \rangle} \hat{\mathbf{s}}_i \cdot \hat{\mathbf{s}}_j.
+\end{equation}
+Se define así la constante de intercambio efectiva clásica $J \equiv J_{\text{cuántico}}\hbar^2 S^2$, manteniendo $J$ finito mientras $S \to \infty$ y $J_{\text{cuántico}} \to 0$. De manera análoga se reescalan las constantes de Dzyaloshinskii-Moriya ($D$), anisotropía ($K$) y campo externo ($B$).
+
+\subsection{Aproximación variacional de estado producto ($T = 0$)}
+
+A temperatura nula ($T=0$), encontrar el estado fundamental cuántico exacto $\ket{\Psi_0}$ de una red de $N$ sitios requiere diagonalizar un espacio de Hilbert de dimensión $(2S+1)^N$, que contiene el entrelazamiento cuántico entre sitios. Para describir configuraciones magnéticas ordenadas sin entrelazamiento inter-sitio, se introduce un \textbf{ansatz variacional de estado producto} (aproximación de campo medio o Hartree):
+\begin{equation}
+\ket{\Psi} = \bigotimes_{i=1}^N \ket{\psi_i},
+\end{equation}
+donde $\ket{\psi_i}$ es un estado coherente de espín en el sitio $i$, definido como el autoestado de máxima proyección ($\hat{\mathbf{S}}_i \cdot \mathbf{n}_i \ket{\psi_i} = +\hbar S \ket{\psi_i}$) a lo largo de un versor clásico $\mathbf{n}_i \in S^2$. En este estado, el valor esperado del operador de espín local es:
+\begin{equation}
+\bra{\psi_i}\hat{\mathbf{S}}_i\ket{\psi_i} = \hbar S\,\mathbf{n}_i, \qquad |\mathbf{n}_i| = 1.
+\end{equation}
+Al evaluar el funcional de energía variacional $E[\{\mathbf{n}_i\}] = \bra{\Psi}\hat{H}\ket{\Psi}$, la ausencia de entrelazamiento entre sitios distintos permite factorizar exactamente los valores esperados de productos de operadores vecinos:
+\begin{equation}
+\bra{\Psi}\hat{\mathbf{S}}_i \cdot \hat{\mathbf{S}}_j\ket{\Psi} = \bra{\psi_i}\hat{\mathbf{S}}_i\ket{\psi_i} \cdot \bra{\psi_j}\hat{\mathbf{S}}_j\ket{\psi_j} = (\hbar S)^2 \, \mathbf{n}_i \cdot \mathbf{n}_j.
+\end{equation}
+De este modo, minimizar el valor esperado cuántico $\bra{\Psi}\hat{H}\ket{\Psi}$ respecto de las orientaciones $\{\mathbf{n}_i\}$ equivale exactamente a minimizar un Hamiltoniano clásico donde cada operador $\hat{\mathbf{S}}_i$ se sustituye por el vector clásico unitario $\mathbf{S}_i \equiv \mathbf{n}_i$, descartando únicamente las fluctuaciones cuánticas de punto cero.
+
+\subsection{Rigidez longitudinal: ¿por qué $|\mathbf{S}_i| = 1$?}
+
+La condición de módulo constante $|\mathbf{S}_i| = 1$ (rigidez longitudinal) obedece a una marcada jerarquía de escalas de energía en los materiales magnéticos:
+\begin{itemize}
+    \item La magnitud del momento magnético local ($|\boldsymbol{\mu}_i| = g\mu_B S$) está fijada por interacciones intra-atómicas (repulsión electrostática de Coulomb y reglas de Hund), cuya escala característica es del orden de los \textbf{electronvolts ($\text{eV}$)}.
+    \item Las interacciones entre sitios vecinos que hacen rotar la dirección de los espines ($J$, $D$, $K$, $B$) son del orden de los \textbf{milielectronvolts ($\text{meV}$)}.
+\end{itemize}
+A bajas temperaturas ($k_B T \ll \text{eV}$), modificar la longitud del momento magnético local cuesta tres órdenes de magnitud más energía que rotar su orientación. Por ello se considera que la norma del espín permanece rígida en todos los sitios, restringiendo el espacio de configuraciones de cada sitio a la esfera unidad $S^2$ ($|\mathbf{S}_i| = 1$) y absorbiendo la magnitud física del momento dentro de los parámetros del Hamiltoniano.
+
+\section{La red cuadrada bidimensional de constante $a$}
+
+Geométricamente, una red cuadrada bidimensional de constante $a$ es una grilla discreta en el plano $xy$ cuyos nodos o sitios $i$ ocupan las posiciones:
+\begin{equation}
+\mathbf{r}_i = (n_x a,\, n_y a), \qquad n_x, n_y \in \mathbb{Z},
+\end{equation}
+alojando cada vértice un vector unitario $\mathbf{S}_i$. El significado físico de la longitud $a$ depende del nivel de descripción empleado:
+\begin{enumerate}
+    \item \textbf{Descripción atomística (Etapas 1 y 2):} En un modelo de red cristalina real —como una monocapa magnética de Fe o Co depositada sobre un sustrato de metal pesado—, cada sitio $i$ representa un átomo magnético individual y $a$ es el \textbf{parámetro de red}, es decir, la distancia física entre átomos primeros vecinos (típicamente unos pocos Ångströms). En este marco, el radio efectivo del skyrmion $R$ y la distancia a una impureza $d$ se expresan directamente en unidades de $a$.
+    \item \textbf{Descripción micromagnética discretizada (Etapa 3, MuMax3):} Cuando se resuelve el modelo en el límite continuo mediante diferencias finitas sobre muestras mesoscópicas, la red cuadrada representa una grilla computacional y $a$ pasa a ser el \textbf{tamaño de la celda de discretización} (típicamente $1\text{--}2\text{ nm}$). Esta discretización reproduce fielmente el continuo siempre que el paso de grilla sea mucho menor que la escala característica de rotación de la magnetización ($a \ll \lambda$).
+\end{enumerate}
+
+\section{Carga topológica $Q$ e interpretación geométrica}
+
+En el límite continuo ($a \to 0$), la configuración de espines de una película magnética bidimensional se describe mediante el campo vectorial de magnetización normalizada $\mathbf{m}(x,y) = \mathbf{M}(x,y)/M_s$, que en cada punto del plano satisface la ligadura de módulo unidad $|\mathbf{m}(x,y)| = 1$. Geométricamente, $\mathbf{m} : \mathbb{R}^2 \to S^2$ es un mapeo continuo desde el plano físico hacia la esfera unidad de orientaciones $S^2$.
+
+Un skyrmion magnético se caracteriza por su \textbf{carga topológica} (o número de skyrmión) $Q$, definida mediante la integral de superficie:
+\begin{equation}
+Q = \frac{1}{4\pi} \iint_{\mathbb{R}^2} \mathbf{m} \cdot \left(\partial_x \mathbf{m} \times \partial_y \mathbf{m}\right) dx\,dy.
+\label{eq:carga_topologica}
+\end{equation}
+
+\subsection{Ortogonalidad y significado geométrico del producto mixto}
+
+A diferencia de $\mathbf{m}$, ni las derivadas espaciales $\partial_x \mathbf{m}$ y $\partial_y \mathbf{m}$ ni su producto vectorial son vectores unitarios, ya que poseen dimensiones de inversa de longitud ($\text{m}^{-1}$) y de inversa de área ($\text{m}^{-2}$), respectivamente. Sin embargo, al derivar la condición de norma constante $\mathbf{m} \cdot \mathbf{m} = 1$ respecto de las coordenadas espaciales se obtiene:
+\begin{equation}
+\partial_\alpha (\mathbf{m} \cdot \mathbf{m}) = 2\,\mathbf{m} \cdot \partial_\alpha \mathbf{m} = 0 \implies \partial_\alpha \mathbf{m} \perp \mathbf{m}, \qquad \alpha \in \{x, y\}.
+\end{equation}
+En consecuencia, tanto $\partial_x \mathbf{m}$ como $\partial_y \mathbf{m}$ pertenecen al \textbf{plano tangente} a la esfera $S^2$ en el punto $\mathbf{m}$. Al desplazarnos un elemento de área $dx\,dy$ en el plano físico, la punta del vector $\mathbf{m}$ barre sobre la esfera unidad un paralelogramo curvo infinitesimal generado por los desplazamientos tangentes $d\mathbf{m}_x = \partial_x \mathbf{m}\,dx$ y $d\mathbf{m}_y = \partial_y \mathbf{m}\,dy$. Su vector área orientado es:
+\begin{equation}
+d\mathbf{S}_{\text{esfera}} = d\mathbf{m}_x \times d\mathbf{m}_y = \left(\partial_x \mathbf{m} \times \partial_y \mathbf{m}\right) dx\,dy.
+\end{equation}
+Como $\mathbf{m}$ es el versor normal exterior a la esfera de radio unidad ($R_{\text{esfera}} = 1$), proyectar $d\mathbf{S}_{\text{esfera}}$ sobre $\mathbf{m}$ proporciona exactamente el elemento de \textbf{ángulo sólido orientado} $d\Omega$ subtendido sobre $S^2$:
+\begin{equation}
+d\Omega = \mathbf{m} \cdot d\mathbf{S}_{\text{esfera}} = \mathbf{m} \cdot \left(\partial_x \mathbf{m} \times \partial_y \mathbf{m}\right) dx\,dy.
+\end{equation}
+Al dividir por el área total de la esfera unidad ($4\pi$ estereorradianes), la integral \eqref{eq:carga_topologica} cuenta el número neto de veces que el campo $\mathbf{m}(x,y)$ envuelve o recubre la esfera de orientaciones.
+
+\subsection{Cálculo explícito en coordenadas esféricas y polares}
+
+Parametrizando la magnetización unitaria mediante los ángulos esféricos $(\theta, \psi)$ sobre $S^2$,
+\begin{equation}
+\mathbf{m} = \left(\sin\theta\cos\psi,\; \sin\theta\sin\psi,\; \cos\theta\right),
+\end{equation}
+las derivadas parciales respecto de los ángulos son $\partial_\theta \mathbf{m} = \hat{\boldsymbol{\theta}}$ y $\partial_\psi \mathbf{m} = \sin\theta\,\hat{\boldsymbol{\psi}}$, por lo que el elemento de ángulo sólido adopta la forma estándar:
+\begin{equation}
+\mathbf{m} \cdot \left(\partial_\theta \mathbf{m} \times \partial_\psi \mathbf{m}\right) d\theta\,d\psi = \hat{\mathbf{r}} \cdot \left(\hat{\boldsymbol{\theta}} \times \sin\theta\,\hat{\boldsymbol{\psi}}\right) d\theta\,d\psi = \sin\theta\,d\theta\,d\psi.
+\end{equation}
+Consideremos un skyrmion aislado con simetría cilíndrica en coordenadas polares $(\rho, \phi)$ del plano, inmerso en un fondo ferromagnético uniforme $\mathbf{m}(\infty) = +\hat{\mathbf{z}}$ y con núcleo invertido $\mathbf{m}(0) = -\hat{\mathbf{z}}$. Su perfil viene dado por un ángulo polar $\theta = \theta(\rho)$ con condiciones de contorno $\theta(0) = \pi$ y $\theta(\infty) = 0$, y un ángulo azimutal $\psi(\phi) = \phi + \gamma$ (donde $\gamma = 0$ corresponde a un skyrmion de tipo Néel y $\gamma = \pi/2$ a uno de tipo Bloch). Aplicando el cambio de variables $(x,y) \mapsto (\rho, \phi)$, la carga topológica resulta:
+\begin{align}
+Q &= \frac{1}{4\pi} \int_0^{2\pi} d\phi \int_0^\infty \sin\theta(\rho) \frac{d\theta}{d\rho}\,d\rho \nonumber\\
+&= \frac{2\pi}{4\pi} \int_{\pi}^{0} \sin\theta\,d\theta = \frac{1}{2}\Big[-\cos\theta\Big]_{\pi}^{0} = \frac{1}{2}\left(-1 - 1\right) = -1.
+\end{align}
+Si se invierte la polaridad del fondo ($\theta(0) = 0$ y $\theta(\infty) = \pi$), se obtiene $Q = +1$; en cambio, para un estado ferromagnético uniforme ($\theta(\rho) \equiv 0$), las derivadas espaciales se anulan y $Q = 0$. Dado que toda la frontera espacial ($\rho \to \infty$) se mapea a un único punto de $S^2$, el plano $\mathbb{R}^2 \cup \{\infty\}$ es topológicamente equivalente a una esfera $S^2$, lo que garantiza que $Q \in \mathbb{Z}$ sea un invariante topológico (grado de Brouwer) que no puede variar bajo deformaciones continuas de la textura magnética.
+
+\section{Escala de longitud natural: período de la hélice $\lambda$}
+
+En ausencia de campo magnético externo ($B = 0$) y de anisotropía magnetocristalina ($K = 0$), la configuración de mínima energía del Hamiltoniano discreto queda gobernada exclusivamente por la competencia entre el intercambio ferromagnético $J > 0$ (que favorece la alineación paralela) y la interacción de Dzyaloshinskii-Moriya (DMI) $D$ (que favorece un giro relativo quiral entre vecinos). Esta competencia fija la \textbf{escala de longitud natural} del sistema, dada por el período espacial $\lambda$ de una hélice (o cicloide) de espines.
+
+\subsection{Justificación geométrica de la rotación plana}
+
+Consideremos una cadena unidimensional de espines clásicos unitarios $\mathbf{S}_n$ ($|\mathbf{S}_n|=1$) a lo largo del eje $\hat{\mathbf{x}}$, situados en las posiciones $x_n = n a$. Para DMI interfacial, el vector de Dzyaloshinskii-Moriya de cada enlace $n \to n+1$ ($\hat{\mathbf{r}}_{n,n+1} = \hat{\mathbf{x}}$) es $\mathbf{D}_{n,n+1} = D(\hat{\mathbf{z}} \times \hat{\mathbf{x}}) = D\hat{\mathbf{y}}$. La energía de un enlace individual entre dos espines vecinos que forman un ángulo $\Delta\theta$ es:
+\begin{equation}
+E_{n,n+1} = -J\,(\mathbf{S}_n \cdot \mathbf{S}_{n+1}) + \mathbf{D}_{n,n+1} \cdot (\mathbf{S}_n \times \mathbf{S}_{n+1}) = -J\cos(\Delta\theta) + D\,\sin(\Delta\theta)\,(\hat{\mathbf{y}} \cdot \hat{\mathbf{n}}_\perp),
+\end{equation}
+donde $\hat{\mathbf{n}}_\perp$ es el versor normal al plano definido por $\mathbf{S}_n$ y $\mathbf{S}_{n+1}$. Para un ángulo de apertura $\Delta\theta$ fijo, el intercambio depende únicamente de $\Delta\theta$, mientras que la contribución de la DMI se minimiza maximizando el módulo de la proyección $|\hat{\mathbf{y}} \cdot \hat{\mathbf{n}}_\perp| = 1$. Esto exige que $\hat{\mathbf{n}}_\perp = \pm\hat{\mathbf{y}}$, es decir, que el producto vectorial $\mathbf{S}_n \times \mathbf{S}_{n+1}$ sea estrictamente colineal con $\mathbf{D}_{n,n+1}$.
+
+Si alguno de los espines poseyera una componente paralela a $\hat{\mathbf{y}}$, parte de su desalineación angular $\Delta\theta$ generaría componentes de $\mathbf{S}_n \times \mathbf{S}_{n+1}$ ortogonales a $\hat{\mathbf{y}}$ que no reducen la energía DMI pero sí penalizan el intercambio. En consecuencia, todos los espines deben mantenerse ortogonales a $\hat{\mathbf{y}}$ —confinados al plano $xz$— y girar secuencialmente alrededor del eje $\hat{\mathbf{y}}$ con un paso angular constante $\Delta\theta$:
+\begin{equation}
+\mathbf{S}_n = \left(\sin(n\Delta\theta), \; 0, \; \cos(n\Delta\theta)\right).
+\end{equation}
+(Para DMI de volumen, donde $\mathbf{D}_{n,n+1} = D\hat{\mathbf{x}}$, el mismo argumento geométrico obliga a los espines a rotar en el plano $yz$ alrededor de $\hat{\mathbf{x}}$, formando una hélice de Bloch).
+
+\subsection{Minimización angular y deducción de $\lambda$}
+
+Sustituyendo el ansatz cicloidal en los productos escalar y vectorial entre sitios consecutivos se obtiene:
+\begin{align}
+\mathbf{S}_n \cdot \mathbf{S}_{n+1} &= \sin(n\Delta\theta)\sin((n+1)\Delta\theta) + \cos(n\Delta\theta)\cos((n+1)\Delta\theta) = \cos(\Delta\theta), \\
+\mathbf{S}_n \times \mathbf{S}_{n+1} &= \left[\cos(n\Delta\theta)\sin((n+1)\Delta\theta) - \sin(n\Delta\theta)\cos((n+1)\Delta\theta)\right]\hat{\mathbf{y}} = \sin(\Delta\theta)\,\hat{\mathbf{y}}.
+\end{align}
+La energía por enlace (o por sitio en una cadena de $N$ sitios con condiciones periódicas) resulta:
+\begin{equation}
+e(\Delta\theta) = -J\cos(\Delta\theta) + D\sin(\Delta\theta).
+\end{equation}
+Derivando respecto del ángulo de giro $\Delta\theta$ e igualando a cero para hallar el mínimo energético:
+\begin{equation}
+\frac{de}{d(\Delta\theta)} = J\sin(\Delta\theta) + D\cos(\Delta\theta) = 0 \implies \tan(\Delta\theta) = -\frac{D}{J}.
+\end{equation}
+El signo determina el sentido de rotación (quiralidad) de la hélice: para $D > 0$, $\Delta\theta = -\arctan(D/J) < 0$ (giro horario en el plano $xz$), mientras que para $D < 0$ el giro es antihorario. En ambos casos, el ángulo absoluto de rotación entre espines primeros vecinos es $|\Delta\theta| = \arctan(|D|/J)$, y la condición de segundo orden $\frac{d^2e}{d(\Delta\theta)^2} = \sqrt{J^2+D^2} > 0$ confirma que se trata de un mínimo global.
+
+Finalmente, para que la magnetización complete una rotación entera de $2\pi\text{ rad}$ se requieren $N_\lambda = \frac{2\pi}{|\Delta\theta|}$ pasos de red. Multiplicando por el espaciado $a$ entre sitios vecinos, se obtiene el período espacial de la hélice en la red:
+\begin{equation}
+\lambda = N_\lambda\,a = \frac{2\pi a}{\arctan(|D|/J)}.
+\end{equation}
+En el límite continuo ($|D|/J \ll 1$), donde $\arctan(|D|/J) \approx |D|/J$, esta expresión recupera el período micromagnético $\lambda_{\text{cont}} = 4\pi A / D_{\text{cont}}$ y establece la escala característica de longitud de las modulaciones quirales y los skyrmions en el material.
+
+\section{Términos del Hamiltoniano: anisotropía uniaxial y campo Zeeman}
+
+En una red cuadrada bidimensional de constante $a$, el Hamiltoniano discreto completo que gobierna la estabilidad de las texturas quirales es:
+\begin{equation}
+H = -J\sum_{\langle ij\rangle}\mathbf{S}_i\cdot\mathbf{S}_j + \sum_{\langle ij\rangle}\mathbf{D}_{ij}\cdot(\mathbf{S}_i\times\mathbf{S}_j) - K\sum_i (S_i^z)^2 - B\sum_i S_i^z, \qquad |\mathbf{S}_i|=1.
+\label{eq:hamiltoniano_completo}
+\end{equation}
+Mientras que el intercambio $J$ (cuyo análogo continuo es la \emph{rigidez de intercambio} $A$) y la interacción de Dzyaloshinskii-Moriya $\mathbf{D}_{ij}$ determinan la escala natural de modulación espacial $\lambda$, los términos de anisotropía $K$ y de campo externo $B$ rompen la isotropía rotacional del sistema y permiten estabilizar skyrmions aislados sobre un fondo uniforme.
+
+\subsection{Anisotropía magnetocristalina uniaxial ($K$)}
+
+Tanto el intercambio isotrópico $-J(\mathbf{S}_i\cdot\mathbf{S}_j)$ como la suma de interacciones DMI sobre una red simétrica son invariantes frente a rotaciones globales rígidas de todos los espines. En un cristal real o en una película delgada interfacial, esta simetría rotacional $SO(3)$ se rompe mediante la \textbf{anisotropía magnetocristalina}:
+\begin{equation}
+H_{\text{anis}} = -K \sum_i (S_i^z)^2 = -K \sum_i \cos^2\theta_i,
+\end{equation}
+donde $\theta_i$ es el ángulo polar del espín respecto de la normal a la película $\hat{\mathbf{z}}$. Microscópicamente, este término proviene del \textbf{acoplamiento espín-órbita} actuando a segundo orden en teoría de perturbaciones ($\propto \lambda_{\text{SO}}^2/\Delta_{\text{CF}}$) sobre los orbitales electrónicos anclados por el campo cristalino e interfacial.
+
+Para $K > 0$ (\textbf{anisotropía de eje fácil}, \emph{easy-axis}), el comportamiento energético es el siguiente:
+\begin{itemize}
+    \item \textbf{Simetría $\mathbb{Z}_2$ entre polos:} La energía alcanza su mínimo absoluto ($-K$ por sitio) tanto para $\mathbf{S}_i = +\hat{\mathbf{z}}$ ($\theta_i = 0$) como para $\mathbf{S}_i = -\hat{\mathbf{z}}$ ($\theta_i = \pi$). Ambos sentidos del eje fácil son energéticamente degenerados, por lo que $H_{\text{anis}}$ no distingue el núcleo invertido de un skyrmion de su fondo ferromagnético.
+    \item \textbf{Penalización del plano difícil ($xy$):} Cuando un espín rota hacia el plano de la película ($S_i^z = 0$, $\theta_i = \pi/2$), $(S_i^z)^2$ se anula y el sitio paga una penalización energética $+K$ respecto de los polos.
+    \item \textbf{Efecto sobre la hélice y el skyrmion:} Dado que una modulación helicoidal mantiene una fracción importante de espines cercanos al plano $xy$, la anisotropía penaliza energéticamente el estado helicoidal frente al estado uniforme; en el límite continuo, cuando $D < D_c = \frac{4}{\pi}\sqrt{AK}$, la hélice deja de ser el estado fundamental a campo nulo. Sobre un skyrmion aislado, $K > 0$ penaliza exclusivamente la región anular intermedia (pared de dominio donde $S_i^z \approx 0$), comprimiendo el ancho de pared (que escala como $\Delta = \sqrt{A/K}$).
+\end{itemize}
+
+\subsection{Término Zeeman ($B$) y síntesis de interacciones}
+
+A diferencia de la anisotropía cuadrática, el término Zeeman $-B\sum_i S_i^z$ es lineal en $S_i^z$ y rompe explícitamente la degeneración $\mathbb{Z}_2$ entre $+\hat{\mathbf{z}}$ y $-\hat{\mathbf{z}}$. Para $B > 0$, selecciona el estado uniforme $\mathbf{S}_i = +\hat{\mathbf{z}}$ como fondo de mínima energía y penaliza con $+2B$ por sitio el núcleo invertido del skyrmion, frenando la inestabilidad elíptica que ocurriría a campo bajo y fijando un radio de equilibrio finito $R(B)$ hasta el colapso a campos altos.
+
+\begin{table}[h!]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{l l l X}
+\toprule
+\textbf{Término en $H$} & \textbf{Continuo} & \textbf{Simetría} & \textbf{Rol físico en el skyrmion} \\
+\midrule
+$-J\sum_{\langle ij\rangle}\mathbf{S}_i\cdot\mathbf{S}_j$ & Rigidez $A$ & Rotacional $SO(3)$ & Penaliza variaciones espaciales; otorga rigidez a la textura y se opone al colapso puntual. \\
+$\sum_{\langle ij\rangle}\mathbf{D}_{ij}\cdot(\mathbf{S}_i\times\mathbf{S}_j)$ & DMI $D$ & Quiral (sin inversión) & Impone sentido de rotación (Néel o Bloch), baja la energía de pared y fija $\lambda$. \\
+$-K\sum_i (S_i^z)^2$ & Anisotropía $K$ & Eje fácil $\mathbb{Z}_2$ ($\pm\hat{\mathbf{z}}$) & Penaliza espines en el plano $xy$ ($S_i^z=0$); comprime la pared y suprime la hélice a $B=0$. \\
+$-B\sum_i S_i^z$ & Campo $B$ & Direccional ($+\hat{\mathbf{z}}$) & Selecciona el fondo uniforme $+\hat{\mathbf{z}}$, frena la deformación elíptica y fija el radio $R(B)$. \\
+\bottomrule
+\end{tabularx}
+\caption{Resumen de los términos del Hamiltoniano discreto \eqref{eq:hamiltoniano_completo}, sus parámetros equivalentes en el límite continuo micromagnético y su función física en la estabilización de skyrmions.}
+\label{tab:terminos_hamiltoniano}
+\end{table}
+
+\section{Límite continuo ($a \to 0$) y correspondencia con los parámetros micromagnéticos}
+
+Para vincular el Hamiltoniano atomístico discreto (Etapas 1 y 2) con el funcional de energía continua utilizado por el código micromagnético \texttt{MuMax3} (Etapa 3), se toma el límite en el cual el parámetro de red $a$ es mucho menor que la escala característica de rotación de la magnetización ($a \ll \lambda$). En este régimen, los espines unitarios $\mathbf{S}_i$ de una red cuadrada bidimensional en una película delgada de espesor $t$ se reemplazan por un campo vectorial continuo de magnetización normalizada $\mathbf{m}(\mathbf{r})$ con $|\mathbf{m}(\mathbf{r})| = 1$, donde cada celda elemental ocupa un volumen $V_{\text{celda}} = a^2 t$.
+
+\subsection{Expansión de Taylor y paso de sumas a integrales}
+
+Para evitar el doble conteo de enlaces en $\sum_{\langle ij\rangle}$, la suma se reescribe recorriendo cada sitio $\mathbf{r}$ y considerando únicamente sus dos primeros vecinos hacia adelante en las direcciones $\hat{\mathbf{e}} \in \{\hat{\mathbf{x}}, \hat{\mathbf{y}}\}$. Desarrollando $\mathbf{m}(\mathbf{r} + a\hat{\mathbf{e}})$ en serie de Taylor alrededor de $\mathbf{r}$ hasta orden $O(a^2)$:
+\begin{equation}
+\mathbf{m}(\mathbf{r} + a\hat{\mathbf{e}}) = \mathbf{m}(\mathbf{r}) + a\,\partial_e\mathbf{m}(\mathbf{r}) + \frac{a^2}{2}\,\partial_e^2\mathbf{m}(\mathbf{r}) + O(a^3).
+\label{eq:taylor_m}
+\end{equation}
+Al pasar al continuo, la suma discreta sobre los nodos de la grilla se sustituye por una integral bidimensional dividida por el área por sitio $a^2$, o equivalentemente por una integral volumétrica dividida por $a^2 t$:
+\begin{equation}
+\sum_{\mathbf{r}} (\cdots) \longrightarrow \frac{1}{a^2} \iint (\cdots)\,dx\,dy = \frac{1}{a^2 t} \int_V (\cdots)\,d^3r.
+\label{eq:suma_integral}
+\end{equation}
+
+\subsection{Término de intercambio: rigidez $A$}
+
+Sustituyendo la expansión \eqref{eq:taylor_m} en el producto escalar entre primeros vecinos:
+\begin{equation}
+\mathbf{m}(\mathbf{r}) \cdot \mathbf{m}(\mathbf{r} + a\hat{\mathbf{e}}) = \mathbf{m}\cdot\mathbf{m} + a\,(\mathbf{m}\cdot\partial_e\mathbf{m}) + \frac{a^2}{2}\,(\mathbf{m}\cdot\partial_e^2\mathbf{m}) + O(a^3).
+\end{equation}
+Derivando sucesivamente la ligadura de módulo unidad $\mathbf{m}\cdot\mathbf{m} = 1$ respecto de la coordenada espacial $e \in \{x, y\}$, se obtienen dos identidades exactas:
+\begin{align}
+\partial_e(\mathbf{m}\cdot\mathbf{m}) = 0 &\implies \mathbf{m}\cdot\partial_e\mathbf{m} = 0, \\
+\partial_e^2(\mathbf{m}\cdot\mathbf{m}) = 0 &\implies 2(\partial_e\mathbf{m})^2 + 2\,\mathbf{m}\cdot\partial_e^2\mathbf{m} = 0 \implies \mathbf{m}\cdot\partial_e^2\mathbf{m} = -(\partial_e\mathbf{m})^2.
+\end{align}
+Reemplazando estas relaciones en la energía de intercambio discreta $H_{\text{inter}} = -J\sum_{\mathbf{r}}\sum_{\hat{\mathbf{e}}\in\{\hat{\mathbf{x}},\hat{\mathbf{y}}\}} \mathbf{m}(\mathbf{r})\cdot\mathbf{m}(\mathbf{r}+a\hat{\mathbf{e}})$ y descartando la constante aditiva uniforme $-2NJ$:
+\begin{equation}
+H_{\text{inter}} \simeq -J\sum_{\mathbf{r}}\left[-\frac{a^2}{2}\left((\partial_x\mathbf{m})^2 + (\partial_y\mathbf{m})^2\right)\right] = \frac{J a^2}{2}\sum_{\mathbf{r}} |\nabla\mathbf{m}|^2.
+\end{equation}
+Aplicando la regla \eqref{eq:suma_integral}, se obtiene el funcional continuo de intercambio:
+\begin{equation}
+E_{\text{inter}} = \frac{J}{2}\iint |\nabla\mathbf{m}|^2\,dx\,dy = \int_V \left(\frac{J}{2t}\right)|\nabla\mathbf{m}|^2\,d^3r \equiv \int_V A\,|\nabla\mathbf{m}|^2\,d^3r,
+\end{equation}
+de donde se identifica la \textbf{rigidez de intercambio} micromagnética (\emph{exchange stiffness}):
+\begin{equation}
+A = \frac{J}{2t} \qquad [\text{J/m}].
+\end{equation}
+
+\subsection{Interacción de Dzyaloshinskii-Moriya: constante continua $D_{\text{cont}}$}
+
+Desarrollando el producto vectorial entre vecinos a primer orden en $a$ (utilizando $\mathbf{m}\times\mathbf{m} = \mathbf{0}$):
+\begin{equation}
+\mathbf{m}(\mathbf{r}) \times \mathbf{m}(\mathbf{r} + a\hat{\mathbf{e}}) = \mathbf{m} \times \left(\mathbf{m} + a\,\partial_e\mathbf{m} + O(a^2)\right) = a\,(\mathbf{m}\times\partial_e\mathbf{m}) + O(a^2).
+\end{equation}
+Para el caso de \textbf{DMI interfacial} (texturas de tipo Néel), los vectores de Moriya de los enlaces hacia adelante son $\mathbf{D}_{+\hat{\mathbf{x}}} = D(\hat{\mathbf{z}}\times\hat{\mathbf{x}}) = D\hat{\mathbf{y}}$ y $\mathbf{D}_{+\hat{\mathbf{y}}} = D(\hat{\mathbf{z}}\times\hat{\mathbf{y}}) = -D\hat{\mathbf{x}}$. Evaluando ambos productos mixtos:
+\begin{align}
+\mathbf{D}_{+\hat{\mathbf{x}}} \cdot a(\mathbf{m}\times\partial_x\mathbf{m}) &= D a\,\hat{\mathbf{y}}\cdot(\mathbf{m}\times\partial_x\mathbf{m}) = D a\,(m_z\partial_x m_x - m_x\partial_x m_z), \\
+\mathbf{D}_{+\hat{\mathbf{y}}} \cdot a(\mathbf{m}\times\partial_y\mathbf{m}) &= -D a\,\hat{\mathbf{x}}\cdot(\mathbf{m}\times\partial_y\mathbf{m}) = D a\,(m_z\partial_y m_y - m_y\partial_y m_z).
+\end{align}
+Sumando sobre toda la red y pasando a integral volumétrica mediante \eqref{eq:suma_integral}:
+\begin{align}
+E_{\text{DMI}} &= \frac{D}{a}\iint \left(m_z\partial_x m_x - m_x\partial_x m_z + m_z\partial_y m_y - m_y\partial_y m_z\right) dx\,dy \\&= \int_V D_{\text{cont}}\left(m_z\partial_x m_x - m_x\partial_x m_z + m_z\partial_y m_y - m_y\partial_y m_z\right) d^3r,
+\end{align}
+con la constante de DMI interfacial continua dada por:
+\begin{equation}
+D_{\text{cont}} = \frac{D}{a t} \qquad [\text{J/m}^2].
+\end{equation}
+(Análogamente, para DMI de volumen con $\mathbf{D}_{+\hat{\mathbf{e}}} = D\hat{\mathbf{e}}$, resulta $E_{\text{DMI}} = \int_V D_{\text{cont}}\,\mathbf{m}\cdot(\nabla\times\mathbf{m})\,d^3r$ con la misma relación $D_{\text{cont}} = D/(at)$).
+
+\subsection{Anisotropía uniaxial, campo Zeeman y consistencia de escalas}
+
+Los términos locales de un único sitio no involucran derivadas espaciales y se transforman directamente multiplicando por la densidad volumétrica de sitios $(a^2 t)^{-1}$:
+\begin{align}
+E_{\text{anis}} &= -K\sum_{\mathbf{r}} (m_z)^2 \longrightarrow -\int_V \left(\frac{K}{a^2 t}\right) m_z^2\,d^3r \equiv -\int_V K_{\text{cont}}\,m_z^2\,d^3r \implies K_{\text{cont}} = \frac{K}{a^2 t} \quad [\text{J/m}^3], \\
+E_{\text{Z}} &= -B\sum_{\mathbf{r}} m_z \longrightarrow -\int_V \left(\frac{B}{a^2 t}\right) m_z\,d^3r \equiv -\int_V M_s B_{\text{ext}}\,m_z\,d^3r \implies B_{\text{ext}} = \frac{B}{M_s a^2 t} \quad [\text{T}],
+\end{align}
+donde $B$ denota el parámetro energético discreto ($B = \mu_{\text{at}} B_{\text{ext}}$) y $M_s = \mu_{\text{at}}/(a^2 t)$ es la magnetización de saturación.
+
+Como verificación de consistencia, sustituyendo las relaciones obtenidas en la expresión micromagnética del período helicoidal continuo se recupera exactamente el límite de onda larga ($D/J \ll 1$) del período discreto:
+\begin{equation}
+\lambda_{\text{cont}} = \frac{4\pi A}{D_{\text{cont}}} = \frac{4\pi\left(\frac{J}{2t}\right)}{\left(\frac{D}{at}\right)} = \frac{2\pi a}{D/J} \simeq \frac{2\pi a}{\arctan(D/J)}.
+\end{equation}
+
+\begin{table}[h!]
+\centering
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\textwidth}{l l l X}
+\toprule
+\textbf{Magnitud física} & \textbf{Modelo discreto} & \textbf{Continuo (\texttt{MuMax3})} & \textbf{Unidades (SI)} \\
+\midrule
+Rigidez de intercambio & $J$ & $A = \dfrac{J}{2t}$ & $\text{J/m}$ \\
+Interacción DMI (interfacial / volumen) & $D$ & $D_{\text{cont}} = \dfrac{D}{at}$ & $\text{J/m}^2$ \\
+Anisotropía uniaxial de eje fácil & $K$ & $K_{\text{cont}} = \dfrac{K}{a^2 t}$ & $\text{J/m}^3$ \\
+Magnetización de saturación & $\mu_{\text{at}}$ & $M_s = \dfrac{\mu_{\text{at}}}{a^2 t}$ & $\text{A/m}$ \\
+Campo magnético externo & $B$ (energía) & $B_{\text{ext}} = \dfrac{B}{M_s a^2 t}$ & $\text{T}$ \\
+\bottomrule
+\end{tabularx}
+\caption{Diccionario de conversión entre los parámetros del Hamiltoniano discreto en red cuadrada de constante $a$ y los parámetros micromagnéticos continuos de una película de espesor $t$.}
+\label{tab:conversion_continuo}
+\end{table}
+
+\section{Estabilidad de un skyrmion aislado y minimización energética en la red}
+
+\subsection{Metaestabilidad: mínimo local frente a estado fundamental}
+
+Para valores intermedios del campo magnético externo $B$, el \textbf{estado fundamental} (mínimo global de energía) del Hamiltoniano discreto es el estado ferromagnético saturado uniforme, $\mathbf{S}_i = +\hat{\mathbf{z}}$ en todos los sitios. Un \textbf{skyrmion aislado} inmerso en dicho fondo posee una energía total estrictamente mayor que la del estado uniforme ($E_{\text{sk}} > E_{\text{FM}}$), debido al costo Zeeman de su núcleo invertido y al costo de intercambio de su pared de dominio. Sin embargo, constituye un \textbf{mínimo local} (estado metaestable) protegido por una barrera energética topológica: cualquier deformación continua infinitesimal aumenta la energía del sistema, impidiendo que la textura decaiga espontáneamente hacia el estado uniforme sin atravesar un colapso discreto.
+
+En el estudio básico de estabilidad en la red suele fijarse la anisotropía homogénea en $K = 0$. Esta elección no responde a efectos térmicos (el análisis se realiza a $T = 0\text{ K}$), sino a una reducción minimal del espacio de parámetros: el campo Zeeman $B > 0$ ya selecciona el fondo uniforme $+\hat{\mathbf{z}}$ y confina el radio del skyrmion, permitiendo caracterizar la ventana de estabilidad en términos de únicamente dos cocientes adimensionales, $D/J$ y $B/J$. Físicamente, cuando $K = 0$, el modelo continuo predice que el radio del skyrmion decrece suavemente con $B$ sin anularse jamás; por el contrario, en la red discreta, cuando el radio se reduce a unas pocas constantes de red ($R \sim 2a$), la textura pierde estabilidad frente a la granularidad cristalina y colapsa abruptamente hacia el estado ferromagnético ($Q : \pm 1 \to 0$).
+
+\subsection{Algoritmo de minimización secuencial sitio por sitio}
+
+Dado que el intercambio y la interacción de Dzyaloshinskii-Moriya son formas bilineales en los espines y el término Zeeman es lineal, cuando $K = 0$ es posible aislar exactamente la dependencia energética de un único espín arbitrario $\mathbf{S}_j$ manteniendo fijos todos los demás sitios de la red. Reagrupando los enlaces incidentes sobre el nodo $j$:
+\begin{equation}
+H(\mathbf{S}_j) = \mathbf{h}_j \cdot \mathbf{S}_j + C,
+\label{eq:energia_sitio}
+\end{equation}
+donde $C$ agrupa todos los términos independientes de $\mathbf{S}_j$, y el vector \textbf{campo efectivo} (o gradiente local) $\mathbf{h}_j \equiv \frac{\partial H}{\partial \mathbf{S}_j}$ viene dado explícitamente por:
+\begin{equation}
+\mathbf{h}_j = -J \sum_{k \in \text{vec}(j)} \mathbf{S}_k + \sum_{k \in \text{vec}(j)} \mathbf{S}_k \times \mathbf{D}_{jk} - B\hat{\mathbf{z}},
+\end{equation}
+utilizando la antisimetría $\mathbf{D}_{kj} = -\mathbf{D}_{jk}$ y la identidad cíclica $\mathbf{D}_{jk}\cdot(\mathbf{S}_j\times\mathbf{S}_k) = (\mathbf{S}_k\times\mathbf{D}_{jk})\cdot\mathbf{S}_j$. (Si $K \neq 0$, el término cuadrático $-K(S_j^z)^2$ aporta $-2KS_j^z\hat{\mathbf{z}}$ a $\mathbf{h}_j$, por lo que $\mathbf{h}_j$ pasa a depender de $\mathbf{S}_j$).
+
+Sujeto a la ligadura de módulo unidad $|\mathbf{S}_j| = 1$, el producto escalar $\mathbf{h}_j \cdot \mathbf{S}_j = |\mathbf{h}_j|\cos\alpha$ alcanza su mínimo absoluto cuando $\alpha = \pi$, es decir, orientando el espín en dirección exactamente antiparalela a $\mathbf{h}_j$:
+\begin{equation}
+\mathbf{S}_j^{\text{nuevo}} = -\frac{\mathbf{h}_j}{|\mathbf{h}_j|}.
+\label{eq:regla_actualizacion}
+\end{equation}
+Al barrer secuencialmente todos los nodos de la grilla aplicando \eqref{eq:regla_actualizacion}, la energía total del sistema es monótonamente no creciente ($H^{(t+1)} \le H^{(t)}$) y converge hacia el mínimo local más cercano a la configuración inicial elegida.
+
+\subsection{Origen del torque magnético y criterio de convergencia}
+
+El criterio de parada del algoritmo no debe basarse únicamente en la variación relativa de la energía total $|\Delta E|$, sino en el \textbf{torque residual máximo} sobre la red, $\max_j |\mathbf{S}_j \times \mathbf{h}_j|$.
+
+El origen físico y geométrico de este torque se fundamenta en dos niveles equivalentes:
+\begin{enumerate}
+    \item \textbf{Dinámica de espín (ecuación de Heisenberg / Landau-Lifshitz):} En el formalismo cuántico, el álgebra de momento angular $[\hat{S}_j^\alpha, \hat{S}_j^\beta] = i\hbar\,\epsilon^{\alpha\beta\gamma}\hat{S}_j^\gamma$ dota al espacio de espines de una estructura simpléctica en la que $\hat{\mathbf{S}}_j$ genera rotaciones sobre sí mismo. De la ecuación de Heisenberg $\frac{d\hat{\mathbf{S}}_j}{dt} = \frac{i}{\hbar}[\hat{H}, \hat{\mathbf{S}}_j]$ se deduce que la tasa de cambio temporal del espín es proporcional al producto vectorial entre el espín y el campo efectivo $\mathbf{B}_{\text{ef},j} = -\frac{1}{\mu_{\text{at}}}\frac{\partial H}{\partial \mathbf{S}_j} = -\frac{\mathbf{h}_j}{\mu_{\text{at}}}$:
+    \begin{equation}
+    \frac{d\mathbf{S}_j}{dt} = \gamma\,\mathbf{S}_j \times \mathbf{B}_{\text{ef},j} = -\frac{\gamma}{\mu_{\text{at}}}\,\left(\mathbf{S}_j \times \mathbf{h}_j\right).
+    \end{equation}
+    El término $\boldsymbol{\tau}_j \equiv \mathbf{S}_j \times \mathbf{h}_j$ representa, por tanto, el torque magnético que hace precesar al espín alrededor de su campo efectivo local.
+    \item \textbf{Optimización restringida en $(S^2)^N$:} Al minimizar $H$ bajo las ligaduras $\mathbf{S}_j \cdot \mathbf{S}_j = 1$ mediante multiplicadores de Lagrange $\mathcal{L} = H - \sum_j \frac{\lambda_j}{2}(\mathbf{S}_j^2 - 1)$, la condición de estacionariedad $\nabla_{\mathbf{S}_j}\mathcal{L} = \mathbf{h}_j - \lambda_j\mathbf{S}_j = \mathbf{0}$ exige que $\mathbf{h}_j$ sea normal a la esfera unidad $S^2$ en cada sitio. El producto vectorial $\mathbf{S}_j \times \mathbf{h}_j$ mide precisamente la proyección del gradiente energético sobre el plano tangente a $S^2$.
+\end{enumerate}
+En torno a un mínimo local, una desviación angular pequeña $\delta\theta$ produce una variación cuadrática en la energía ($\Delta E \propto \delta\theta^2$), mientras que el torque residual decae linealmente ($|\mathbf{S}_j \times \mathbf{h}_j| \propto \delta\theta$). En consecuencia, ante modos blandos como la traslación rígida del skyrmion en la grilla, $|\Delta E|$ puede volverse numéricamente despreciable mucho antes de que los espines alcancen su orientación estacionaria real. Exigir $\max_j |\mathbf{S}_j \times \mathbf{h}_j| < \epsilon_{\text{tol}}$ garantiza el equilibrio mecánico local en todos los nodos de la red.
+
+
+\section{Construcción matemática del ansatz inicial de skyrmion}
+
+\subsection{Necesidad topológica de una configuración semilla}
+
+Dado que el algoritmo de minimización secuencial $\mathbf{S}_j \to -\mathbf{h}_j/|\mathbf{h}_j|$ realiza un descenso local sobre la superficie de energía, la elección de la configuración inicial determina el mínimo local al que converge la simulación:
+\begin{itemize}
+    \item Si se parte del estado ferromagnético uniforme ($\mathbf{S}_{i,j} = +\hat{\mathbf{z}}$ en toda la red, $Q = 0$), el sistema ya se encuentra en el mínimo global de energía y el torque residual es idénticamente nulo.
+    \item Si se parte de una configuración aleatoria, la trayectoria de relajación cae mayoritariamente en el sector topológico trivial ($Q = 0$) o queda atrapada en estados multidominio desordenados a campos bajos.
+    \item Para estudiar un \textbf{skyrmion aislado metaestable}, es indispensable inicializar la grilla dentro de su cuenca de atracción mediante un \emph{ansatz} geométrico que pertenezca al sector topológico $Q = -1$ y respete el sentido de rotación fijado por la interacción de Dzyaloshinskii-Moriya. El minimizador se encarga luego de deformar este perfil aproximado hasta el estado estacionario exacto (o de hacerlo colapsar a $Q = 0$ si el campo $B$ está fuera del intervalo de estabilidad).
+\end{itemize}
+
+\subsection{Coordenadas polares en la grilla y ángulos esféricos del espín}
+
+En una red cuadrada de $N \times N$ sitios con paso $a = 1$ (e índices enteros $i, j \in \{0, 1, \dots, N-1\}$), se sitúa el núcleo del skyrmion en el centro geométrico de la caja, $(i_0, j_0) = (N/2, N/2)$. Para $N$ par (por ejemplo, $N = 64$), este centro coincide exactamente con un nodo discreto de la grilla, asegurando que exista un sitio central con inversión completa ($\mathbf{S}_{i_0, j_0} = -\hat{\mathbf{z}}$).
+
+A partir de las coordenadas cartesianas relativas respecto del centro,
+\begin{equation}
+\Delta x_{i,j} = i - \frac{N}{2}, \qquad \Delta y_{i,j} = j - \frac{N}{2},
+\end{equation}
+se definen las \textbf{coordenadas polares espaciales} $(\rho_{i,j}, \phi_{i,j})$ de cada nodo en el plano de la red:
+\begin{equation}
+\rho_{i,j} = \sqrt{\Delta x_{i,j}^2 + \Delta y_{i,j}^2}, \qquad \phi_{i,j} = \operatorname{atan2}(\Delta y_{i,j}, \Delta x_{i,j}) \in [-\pi, \pi],
+\end{equation}
+donde $\rho_{i,j}$ mide la distancia radial al núcleo y $\phi_{i,j}$ indica la dirección cardinal del sitio respecto del centro (resolviendo sin singularidades los cuatro cuadrantes).
+
+Por otro lado, cada vector unitario de espín $\mathbf{S}_{i,j} \in S^2$ se parametriza en \textbf{coordenadas esféricas internas} mediante su ángulo polar $\theta_{i,j} \in [0, \pi]$ (inclinación respecto del eje $+\hat{\mathbf{z}}$) y su ángulo azimutal $\psi_{i,j} \in [0, 2\pi)$ (orientación de su proyección en el plano $xy$):
+\begin{equation}
+\mathbf{S}_{i,j} = \begin{pmatrix} S_{i,j}^x \\ S_{i,j}^y \\ S_{i,j}^z \end{pmatrix} = \begin{pmatrix} \sin\theta_{i,j}\cos\psi_{i,j} \\ \sin\theta_{i,j}\sin\psi_{i,j} \\ \cos\theta_{i,j} \end{pmatrix}.
+\label{eq:ansatz_cartesiano}
+\end{equation}
+Es fundamental distinguir ambos pares de ángulos: $(\rho, \phi)$ especifican la \emph{posición} del nodo en la grilla bidimensional, mientras que $(\theta, \psi)$ especifican la \emph{orientación} tridimensional de la flecha en dicho nodo.
+
+\subsection{Perfil radial exponencial $\theta(\rho)$}
+
+Para describir una textura localizada inmersa en un fondo ferromagnético uniforme $+\hat{\mathbf{z}}$, el perfil polar radial $\theta(\rho)$ debe satisfacer las condiciones de contorno topológicas:
+\begin{equation}
+\theta(0) = \pi \implies \mathbf{S}(0) = -\hat{\mathbf{z}}, \qquad \lim_{\rho \to \infty} \theta(\rho) = 0 \implies \mathbf{S}(\infty) = +\hat{\mathbf{z}}.
+\end{equation}
+Una elección suave y analítica que cumple ambas condiciones es el \textbf{perfil exponencial}:
+\begin{equation}
+\theta(\rho) = \pi \exp\!\left(-\frac{\rho}{R_0}\right),
+\label{eq:perfil_exponencial}
+\end{equation}
+donde $R_0$ es el radio semilla inicial (en unidades de $a$). Seleccionando $R_0 \ll N/2$ (por ejemplo, $R_0 = 5$ o $6$ en una red de $N = 64$), el ángulo polar en los bordes de la caja ($\rho \ge N/2$) satisface $\theta \lesssim \pi e^{-32/6} \approx 1.5 \times 10^{-2}\text{ rad}$, garantizando que $S_{i,j}^z = \cos\theta_{i,j} \approx +1$ en todo el perímetro y evitando discontinuidades al aplicar condiciones de contorno periódicas.
+
+\subsection{Ángulo azimutal $\psi(\phi)$, helicidad $\gamma$ y carga topológica}
+
+La estructura quiral en el plano $xy$ se establece acoplando linealmente el ángulo azimutal del espín $\psi$ con el ángulo polar de posición $\phi$:
+\begin{equation}
+\psi(\phi) = \phi + \gamma,
+\label{eq:helicidad_ansatz}
+\end{equation}
+donde $\gamma$ es la \textbf{helicidad} del skyrmion. Expresando la dirección en el plano $\hat{\mathbf{s}}_\parallel = (\cos\psi, \sin\psi)$ en función de la base polar local de la grilla, $\hat{\boldsymbol{\rho}} = (\cos\phi, \sin\phi)$ (radial hacia afuera) y $\hat{\boldsymbol{\phi}} = (-\sin\phi, \cos\phi)$ (tangencial antihoraria), se obtiene directamente la clasificación geométrica de la textura:
+\begin{align}
+\gamma = 0 &\implies \hat{\mathbf{s}}_\parallel = (\cos\phi, \sin\phi) = +\hat{\boldsymbol{\rho}} \quad \text{(skyrmion de Néel radial hacia afuera)}, \\
+\gamma = \pi &\implies \hat{\mathbf{s}}_\parallel = (\cos(\phi+\pi), \sin(\phi+\pi)) = -\hat{\boldsymbol{\rho}} \quad \text{(skyrmion de Néel radial hacia adentro)}, \\
+\gamma = \pm\frac{\pi}{2} &\implies \hat{\mathbf{s}}_\parallel = \left(\cos\left(\phi\pm\frac{\pi}{2}\right), \sin\left(\phi\pm\frac{\pi}{2}\right)\right) = \pm\hat{\boldsymbol{\phi}} \quad \text{(skyrmion de Bloch tangencial)}.
+\end{align}
+Para la DMI interfacial considerada en la Etapa 1 con $D > 0$, la configuración que minimiza la energía quiral corresponde a $\gamma = \pi$ (flechas convergentes hacia el núcleo).
+
+En el límite continuo, evaluando la integral topológica en coordenadas polares $(\rho, \phi)$ mediante el jacobiano $dx\,dy = \rho\,d\rho\,d\phi$ y utilizando $\partial_\rho\mathbf{m} \times \partial_\phi\mathbf{m} = \theta'(\rho)\psi'(\phi)\sin\theta(\rho)\,\mathbf{m}$, se verifica que el \emph{ansatz} definido por \eqref{eq:ansatz_cartesiano}--\eqref{eq:helicidad_ansatz} posee carga topológica exacta $Q = -1$ independientemente de $R_0$ y $\gamma$:
+\begin{equation}
+Q = \frac{1}{4\pi}\int_0^\infty d\rho \int_0^{2\pi} d\phi \;\mathbf{m}\cdot(\partial_\rho\mathbf{m}\times\partial_\phi\mathbf{m}) = \frac{1}{4\pi}\Big[-\cos\theta(\rho)\Big]_0^\infty \Big[\psi(\phi)\Big]_0^{2\pi} = \frac{1}{4\pi}(-1 - 1)(2\pi) = -1.
+\end{equation}
+
+Finalmente, tras evaluar las tres componentes cartesianas en doble precisión (\texttt{float64}), se impone una normalización explícita en cada sitio,
+\begin{equation}
+\mathbf{S}_{i,j} \longleftarrow \frac{\mathbf{S}_{i,j}}{\sqrt{(S_{i,j}^x)^2 + (S_{i,j}^y)^2 + (S_{i,j}^z)^2}},
+\end{equation}
+con el fin de eliminar desviaciones de redondeo de punto flotante ($\sim 10^{-16}$) y asegurar el cumplimiento estricto de la ligadura $|\mathbf{S}_{i,j}| = 1$ requerida tanto por el Hamiltoniano como por la fórmula discreta de Berg y Lüscher.
+
+\end{document}
