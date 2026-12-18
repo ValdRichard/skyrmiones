@@ -15,7 +15,7 @@
     En este documento, se registrarán los modelos y métodos utilizados en cada etapa, con su respectivo respaldo teórico y motivación del mismo. Cuando menos, nos servirá para entender lo que hace cada uno y no perder de vista las cosas que se hicieron. Luego, podría ser un buen sitio para consultar en el caso de que se realize un paper, por lo que propongo que vuelquen todo lo que tengan ganas, y si es con referencias mejor. La idea es que este documento sea un registro de lo práctico, de lo que se hace o se puede hacer. Explayarse en cuentas y el significado de cada uno de sus términos lo dejaría para el apunte teórico.
 \end{abstract}
 
-\subsection{Modelo}
+\section{Modelo}
 Se considera una red cuadrada bidimensional de constante \(a\) con espines clásicos unitarios \(\mathbf{S}_i\) y la energía
 \begin{equation}
 H = -J \sum_{\langle ij \rangle} \mathbf{S}_i \cdot \mathbf{S}_j + \sum_{\langle ij \rangle} \mathbf{D}_{ij} \cdot (\mathbf{S}_i \times \mathbf{S}_j) - K \sum_i (S_i^z)^2 - B \sum_i S_i^z, \qquad |\mathbf{S}_i| = 1.
@@ -30,14 +30,42 @@ Q = \frac{1}{4\pi} \int \mathbf{m} \cdot (\partial_x \mathbf{m} \times \partial_
 \end{equation}
 que cuenta cuántas veces la magnetización recubre la esfera de orientaciones y vale \(\pm 1\) para un skyrmion aislado en un fondo uniforme.
 
-\subsection{Etapa 1. Estabilidad de un skyrmion aislado en la red}
+\section{Etapa 1. Estabilidad de un skyrmion aislado en la red}
 
-En busca de obtener un mínimo local del hamiltoniano \eqref{eq1}, cuando \(K = 0\) (no me acuerdo en qué condiciones esto era válido) es posible aislar la dependencia energética de un espín arbitrario \(\mathbf{S}_j\), manteniendo fijos todos los demás sitios de la red. El mínimo respecto de ese espín vendrá dado por 
+En busca de obtener un mínimo local del hamiltoniano \eqref{eq1} con \(D > 0\), cuando \(K = 0\) (no me acuerdo en qué condiciones esto era válido) es posible aislar la dependencia energética de un espín arbitrario \(\mathbf{S}_j\), manteniendo fijos todos los demás sitios de la red. El mínimo respecto de ese espín vendrá dado por 
 \begin{equation}
     \mathbf{S}_j = -\frac{\mathbf{h}_j}{h_j} \,
+    \label{eq3}
 \end{equation}
 donde \(\mathbf{h}_j = \frac{\partial H}{\partial \mathbf{S}_j}\).
 
-Se utilizó una grilla de 64 x 64, 
+Sobre una grilla de N x N con \(a\) = 1 y N = 64, se sitúa el núcleo del skyrmion en el centro geométrico de la red \((i_0, j_0) = (N/2, N/2)\), permitiendo definir las coordenadas polares espaciales \(\rho_{ij}, \phi_{ij}\) de cada nodo en la red
+
+\begin{equation}
+    \rho_{i,j} = \sqrt{\Delta x_{i}^2 + \Delta y_{j}^2}, \qquad \phi_{i,j} = \operatorname{atan2}(\Delta y_{j}, \Delta x_{i}) \in [-\pi, \pi] \,
+\end{equation}
+
+a partir de las cartesianas respecto del centro \(\Delta x_i = i - \frac{N}{2}, \ \Delta y_j = j - \frac{N}{2}\).
+
+Por otro lado, cada vector \(mathbf{S}_{ij}\) se parametriza con coordenadas esféricas, según un ángulo polar \(\theta_{ij} \in [0, \pi]\) (respecto al eje z) y el azimutal \(\phi_{ij} \in [0, 2\pi)\) (sobre el plano xy). \(r\) = 1 ya que son vectores unitarios.
+
+De esta manera, la posición de un nodo de la grilla respecto al origen vendrá dada por \((\rho, \phi)\), mientras que la orientación del espín sobre tal nodo será \((\theta, \psi)\). Esto permite construir un ansatz del skyrmion el cual debe satisfacer las condiciones de contorno topológicas \(\mathbf{S}(0) = -\hat{z}\) y \(\mathbf{S}(\infty) = +\hat{z}\). Una elección suave y analítica es
+\begin{equation}
+    \theta(\rho) = \pi e^{\frac{-\rho}{R_0}} \,
+\end{equation}
+con \(R_0\) el radio semilla. Una de las propuestas sería pobrar distintos perfiles \(\theta(\rho)\).
+
+El ángulo azimutal \(\psi\) se define como 
+\begin{equation}
+    \psi(\phi) = \phi + \gamma \,
+\end{equation}
+donde \(\gamma\) es la helicidad del skyrmion y determina si es de tipo Néel o tipo Bloch \cite{nagaosa2013}.
+
+Para realizar la minimización, se recorren secuencialmente los nodos de la grilla, aplicando la ecuación \eqref{eq3} y dividiendo la red en dos subredes: sitios pares e impares. Dado que cada espín interactúa únicamente con sus cuatro vecinos más próximos, los vecinos de cualquier sitio perteneciente a una subred impar corresponden a sitios de la subred par. Por lo tanto, es posible actualizar simultáneamente todos los espines de una misma subred, ya que ninguno de ellos interactúa directamente con otro espín que esté siendo actualizado en ese mismo paso. Esta descripción supone una red cuadrada con N par y condiciones periódicas de contorno, de manera de que también valga en el borde de la red. 
+
+Como criterio de convergencia, no sólo se utiliza la variación de la energía, sino el torque residual máximo sobre la red \(\tau_j = \text{máx}_j |\mathbf{S}_j \times \mathbf{h}_j|\), donde se establece que \(\tau_j < 10^{-10}\) (esto se podría relajar? hasta donde?).
+
+
+\printbibliography
 
 \end{document}
