@@ -318,3 +318,265 @@ def minimizar_tablero(S, J=1.0, D=0.3, B=0.06, tol=1e-10, max_barridos=50000):
 	E_actual = calcular_energia(S, J=J, D=D, B=B)
 	print(f"Máximo de barridos ({max_barridos}) | E = {E_actual:.8f} | torque_max = {torque_max:.2e}")
 	return S, E_actual, torque_max
+
+#RED TIPO CINTA
+
+def crear_ansatz_skyrmion_rectangular(
+    Nx, Ny, x0, y0, R0=6.0, gamma=np.pi
+):
+    """
+    Crea un skyrmion en una red rectangular Nx x Ny,
+    con centro en (x0,y0).
+    """
+
+    x = np.arange(Nx)
+    y = np.arange(Ny)
+
+    X, Y = np.meshgrid(x - x0, y - y0, indexing="ij")
+
+    rho = np.hypot(X, Y)
+    phi = np.arctan2(Y, X)
+
+    theta = np.pi * np.exp(-rho/R0)
+    psi = phi + gamma
+
+    S = np.empty((Nx, Ny, 3), dtype=np.float64)
+
+    S[:, :, 0] = np.sin(theta)*np.cos(psi)
+    S[:, :, 1] = np.sin(theta)*np.sin(psi)
+    S[:, :, 2] = np.cos(theta)
+
+    S /= np.linalg.norm(S, axis=-1, keepdims=True)
+
+    return S
+
+
+def calcular_campo_efectivo_cinta(S, J=1.0, D=0.3, B=0.06, K=0.0):
+
+    # Vecinos en x: condiciones periódicas
+    S_xp = np.roll(S, -1, axis=0)
+    S_xm = np.roll(S,  1, axis=0)
+
+    # Vecinos en y: bordes abiertos
+    S_yp = np.zeros_like(S)
+    S_ym = np.zeros_like(S)
+
+    S_yp[:, :-1, :] = S[:, 1:, :]
+    S_ym[:, 1:, :] = S[:, :-1, :]
+
+    # Intercambio
+    h_ex = -J * (S_xp + S_xm + S_yp + S_ym)
+
+    # Diferencias entre vecinos
+    diff_x = S_xp - S_xm
+    diff_y = S_yp - S_ym
+
+    # DMI
+    h_dmi = np.zeros_like(S)
+
+    h_dmi[:, :, 0] = -D * diff_x[:, :, 2]
+    h_dmi[:, :, 1] = -D * diff_y[:, :, 2]
+    h_dmi[:, :, 2] = D * (
+        diff_x[:, :, 0] + diff_y[:, :, 1]
+    )
+
+    # Zeeman
+    h_z = np.zeros_like(S)
+    h_z[:, :, 2] = -B
+
+    # Anisotropía
+    h_k = np.zeros_like(S)
+    h_k[:, :, 2] = -2 * K * S[:, :, 2]
+
+    return h_ex + h_dmi + h_z + h_k
+
+
+def calcular_energia_cinta(S, J=1.0, D=0.3, B=0.06, K=0.0):
+
+    # Vecinos en x: condiciones periódicas
+    S_x = np.roll(S, -1, axis=0)
+
+    # Intercambio
+    E_ex_x = -J * np.sum(S * S_x)
+    E_ex_y = -J * np.sum(S[:, :-1, :] * S[:, 1:, :])
+    E_ex = E_ex_x + E_ex_y
+
+    # DMI en x
+    E_dmi_x = D * np.sum(
+        S[:, :, 2] * S_x[:, :, 0]
+        - S[:, :, 0] * S_x[:, :, 2]
+    )
+
+    # DMI en y: bordes abiertos
+    E_dmi_y = D * np.sum(
+        S[:, :-1, 2] * S[:, 1:, 1]
+        - S[:, :-1, 1] * S[:, 1:, 2]
+    )
+
+    E_dmi = E_dmi_x + E_dmi_y
+
+    # Zeeman
+    E_z = -B * np.sum(S[:, :, 2])
+
+    # Anisotropía
+    E_k = -K * np.sum(S[:, :, 2]**2)
+
+    return E_ex + E_dmi + E_z + E_k
+
+
+def minimizar_tablero_cinta(
+    S,
+    J=1.0,
+    D=0.3,
+    B=0.06,
+    K=0.0,
+    tol=1e-10,
+    max_barridos=50000
+):
+
+    Nx, Ny = S.shape[:2]
+
+    # Máscaras de las dos subredes
+    I, J_idx = np.meshgrid(
+        np.arange(Nx),
+        np.arange(Ny),
+        indexing="ij"
+    )
+
+    mascara_par = (I + J_idx) % 2 == 0
+    mascara_impar = ~mascara_par
+
+    E_anterior = calcular_energia_cinta(
+        S, J=J, D=D, B=B, K=K
+    )
+
+    for barrido in range(1, max_barridos + 1):
+
+        # Actualización de la subred par
+        h = calcular_campo_efectivo_cinta(
+            S, J=J, D=D, B=B, K=K
+        )
+
+        normas = np.linalg.norm(
+            h[mascara_par], axis=-1, keepdims=True
+        )
+
+        validos = normas[:, 0] > 0
+        S_par = S[mascara_par].copy()
+        S_par[validos] = (
+            -h[mascara_par][validos] / normas[validos]
+        )
+        S[mascara_par] = S_par
+
+        # Actualización de la subred impar
+        h = calcular_campo_efectivo_cinta(
+            S, J=J, D=D, B=B, K=K
+        )
+
+        normas = np.linalg.norm(
+            h[mascara_impar], axis=-1, keepdims=True
+        )
+
+        validos = normas[:, 0] > 0
+        S_impar = S[mascara_impar].copy()
+        S_impar[validos] = (
+            -h[mascara_impar][validos] / normas[validos]
+        )
+        S[mascara_impar] = S_impar
+
+        # Control de convergencia
+        if barrido % 100 == 0 or barrido == 1:
+
+            h = calcular_campo_efectivo_cinta(
+                S, J=J, D=D, B=B, K=K
+            )
+
+            torque_max = calcular_torque_max(S, h)
+
+            E_actual = calcular_energia_cinta(
+                S, J=J, D=D, B=B, K=K
+            )
+			
+
+            if E_actual > E_anterior + 1e-10:
+                print(f"Advertencia: la energía aumentó "
+        f"Delta E = {E_actual-E_anterior:.3e}")
+
+            E_anterior = E_actual
+
+            if torque_max < tol:
+                print(
+                    f"Convergencia en {barrido} barridos. "
+                    f"E = {E_actual:.8f}, "
+                    f"torque = {torque_max:.2e}"
+                )
+                return S, E_actual, torque_max
+
+    print("Se alcanzó el máximo de barridos.")
+    return S, E_anterior, torque_max
+
+def graficar_configuracion(S, titulo="Configuración de espines", paso=3):
+
+    Nx, Ny = S.shape[:2]
+
+    x = np.arange(Nx)
+    y = np.arange(Ny)
+    X, Y = np.meshgrid(x, y)
+
+    fig, ax = plt.subplots(figsize=(10, 5))
+
+    # Componente z
+    imagen = ax.imshow(
+        S[:, :, 2].T,
+        origin="lower",
+        extent=(0, Nx, 0, Ny),
+        cmap="coolwarm",
+        vmin=-1,
+        vmax=1,
+        aspect="equal"
+    )
+
+    # Componentes en el plano xy
+    ax.quiver(
+        X[::paso, ::paso],
+        Y[::paso, ::paso],
+        S[::paso, ::paso, 0].T,
+        S[::paso, ::paso, 1].T,
+        color="black",
+        pivot="middle"
+    )
+
+    ax.set_xlabel("x")
+    ax.set_ylabel("y")
+    ax.set_title(titulo)
+
+    fig.colorbar(imagen, ax=ax, label=r"$S_z$")
+    plt.tight_layout()
+    plt.show()
+
+
+def calcular_centro_skyrmion(S):
+
+    Nx, Ny = S.shape[:2]
+
+    pesos = (1 - S[:, :, 2]) / 2
+    suma_pesos = np.sum(pesos)
+
+    if suma_pesos < 1e-12:
+        return np.nan, np.nan
+
+    x = np.arange(Nx)
+    y = np.arange(Ny)
+
+    # Centro circular en x
+    angulos = 2 * np.pi * x / Nx
+
+    cx = np.sum(pesos * np.cos(angulos)[:, None])
+    sx = np.sum(pesos * np.sin(angulos)[:, None])
+
+    x_centro = (np.arctan2(sx, cx) % (2*np.pi)) * Nx / (2*np.pi)
+
+    # Centro común en y, que no es periódico
+    y_centro = np.sum(pesos * y[None, :]) / suma_pesos
+
+    return x_centro, y_centro

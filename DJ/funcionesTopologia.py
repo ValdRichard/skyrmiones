@@ -127,3 +127,21 @@ def calcular_carga_topologica_BL(S):
     Q = np.sum(q_local)
 
     return Q
+
+def calcular_radio_efectivo(S, a=1.0):
+    """
+    Calcula el radio efectivo del skyrmion:
+
+    R = sqrt[ a²/(2*pi) * sum_i (1 - Sz_i²) ]
+
+    S: configuración de espines.
+    a: constante de red.
+    """
+
+    Sz = S[:, :, 2]
+
+    R = a * np.sqrt(
+        np.sum(1 - Sz**2) / (2*np.pi)
+    )
+
+    return R

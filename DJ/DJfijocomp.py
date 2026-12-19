@@ -3,8 +3,8 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 
-from prueba1 import *
-from topologia import *
+from SimulacionDeMuestra import * 
+from funcionesTopologia import *
 
 
 # ==========================================
@@ -60,6 +60,7 @@ for B in B_values:
 
     Q1 = calcular_carga_topologica(S_final)
     Q2 = calcular_carga_topologica_BL(S_final)
+    R = calcular_radio_efectivo(S_final)
 
     convergio = torque_final < tol
 
@@ -72,6 +73,7 @@ for B in B_values:
         "B": B,
         "Q1": Q1,
         "Q2": Q2,
+        "Radio": R,
         "Diferencia": abs(Q1-Q2),
         "Energia": E_final,
         "Torque": torque_final,
@@ -83,6 +85,7 @@ for B in B_values:
     f"Q1 (dif. finitas) = {Q1:.6f} | "
     f"Q2 (Berg-Lüscher) = {Q2:.6f} | "
     f"|Q1-Q2| = {abs(Q1-Q2):.6f} | "
+    f"R = {R:.4f} | "
     f"E = {E_final:.6f} | "
     f"Torque = {torque_final:.2e} | "
     f"Categoría = {categoria}"
@@ -114,6 +117,20 @@ plt.grid(alpha=0.25)
 plt.tight_layout()
 plt.show()
 
+plt.figure(figsize=(8, 5))
+
+B_graf = [r["B"] for r in resultados_barrido]
+R_graf = [r["Radio"] for r in resultados_barrido]
+
+plt.plot(B_graf, R_graf, "o-")
+
+plt.xlabel("Campo magnético B/J")
+plt.ylabel("Radio efectivo R (a)")
+plt.title("Radio efectivo frente al campo magnético")
+
+plt.grid(alpha=0.25)
+plt.tight_layout()
+plt.show()
 
 # ==========================================
 # 5. GUARDAR RESULTADOS

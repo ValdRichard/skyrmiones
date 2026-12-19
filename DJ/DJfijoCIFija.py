@@ -57,6 +57,7 @@ for B in B_values:
     )
 
     Q = calcular_carga_topologica(S_final)
+    R = calcular_radio_efectivo(S_final)
 
     convergio = torque_final < tol
 
