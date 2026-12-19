@@ -23,12 +23,12 @@ H = -J \sum_{\langle ij \rangle} \mathbf{S}_i \cdot \mathbf{S}_j + \sum_{\langle
 \end{equation}
 Para DMI interfacial \(\mathbf{D}_{ij} = D \ \hat{r}_{ij}\), la textura es de tipo \textit{Néel}. Para DMI de volumen \(\mathbf{D}_{ij} = D \ (\hat{z} \times \hat{r}_{ij})\), la textura es tipo \textit{Bloch}.
 
-Un skyrmion es una solución localizada que no puede deformarse de manera continua en el estado uniforme, caracterizado por su quiralidad escalar
+Un skyrmion es una solución localizada que no puede deformarse de manera continua en el estado uniforme, caracterizado por su carga topológica
 \begin{equation}
 Q = \frac{1}{4\pi} \int \mathbf{m} \cdot (\partial_x \mathbf{m} \times \partial_y \mathbf{m}) \, dx \, dy,
 \label{eq2}
 \end{equation}
-que cuenta cuántas veces la magnetización recubre la esfera de orientaciones y vale \(\pm 1\) para un skyrmion aislado en un fondo uniforme.
+que cuenta cuántas veces la magnetización recubre la esfera de orientaciones y vale \(\pm 1\) para un skyrmion aislado en un fondo uniforme. Un estado con \(Q = 0\) equivale a un skyrmion que colapso. 
 
 \section{Etapa 1. Estabilidad de un skyrmion aislado en la red}
 
@@ -64,6 +64,153 @@ donde \(\gamma\) es la helicidad del skyrmion y determina si es de tipo Néel o 
 Para realizar la minimización, se recorren secuencialmente los nodos de la grilla, aplicando la ecuación \eqref{eq3} y dividiendo la red en dos subredes: sitios pares e impares. Dado que cada espín interactúa únicamente con sus cuatro vecinos más próximos, los vecinos de cualquier sitio perteneciente a una subred impar corresponden a sitios de la subred par. Por lo tanto, es posible actualizar simultáneamente todos los espines de una misma subred, ya que ninguno de ellos interactúa directamente con otro espín que esté siendo actualizado en ese mismo paso. Esta descripción supone una red cuadrada con N par y condiciones periódicas de contorno, de manera de que también valga en el borde de la red. 
 
 Como criterio de convergencia, no sólo se utiliza la variación de la energía, sino el torque residual máximo sobre la red \(\tau_j = \text{máx}_j |\mathbf{S}_j \times \mathbf{h}_j|\), donde se establece que \(\tau_j < 10^{-10}\) (esto se podría relajar? hasta donde?).
+
+\section{Minimizador}
+
+\section{Diagrama de fases ?}
+
+\subsection{Cálculo de la carga topológica}
+
+Una vez construida una configuración de espines que representa un skyrmion, queremos constatar si la textura obtenida conserva su carácter topológico luego de la minimización de la energía.
+
+Para ello, se implementaron dos métodos de cálculo de la carga topológica \(Q\) \eqref{eq3}. El primero consiste en una discretización de la expresión continua de la quiralidad escalar mediante diferencias finitas, mientras que el segundo utiliza una construcción geométrica propuesta por Berg y Lüscher \footnote{Acá podría citarles el paper, pero les estaría mintiendo lo de estos tipos me base en lo que me explico tío chat}.
+
+\subsubsection{Discretización de la expresión continua}
+
+En el continuo, la carga topológica está definida por la Ecuación \eqref{eq3}. Por lo que para poder calcularla numéricamente sobre la red cuadrada, primero se calcula la contribución local de cada sitio, es decir, la quiralidad escalar:
+
+\begin{equation}
+    \chi_{i,j}=
+\mathbf S_{i,j}\cdot
+\left(\partial_x\mathbf S_{i,j} \times \partial_y\mathbf S_{i,j} \right).
+\label{eq4}
+\end{equation}
+
+Las derivadas espaciales se aproximan mediante diferencias finitas centradas. Esta elección permite estimar la variación de los espines utilizando los vecinos inmediatos a cada lado del sitio considerado (eso es lo que hace np.roll, desplzada los elementos de la matriz para construir estas diferencias). También se respetan las condiciones de contorno periodicas adoptadas en el minimizador. 
+
+Una vez calculada la quiralidad local, se obtiene la carga topológica total sumando las contribuciones de todos los sitios:
+
+\begin{equation}
+    Q\simeq \frac{a^2}{4\pi} \sum_{i,j}\chi_{i,j}
+    \label{eq5}
+\end{equation}
+
+donde \(a\) es la constante de red. En nuestro caso \(a=1\).
+
+\subsubsection{Método geométrico de Berg y Lüscher}
+
+Como alternativa al cálculo mediante diferencias finitas, se implementó el método geométrico de Berg y Lüscher. Este método permite calcular la carga topológica directamente a partir de los ángulos sólidos asociados a los espines de la red.
+
+La idea consiste en interpretar los espines unitarios como puntos sobre una esfera de radio 1. Cada placa cuadrada de la red se divide en dos triángulos, cuyos vértices están determinados por las orientaciones de los tres espines correspondientes. Para cada triángulo se calcula el ángulo sólido orientado mediante
+
+\begin{equation}
+\Omega=2\arctan2(T,D),
+\end{equation}
+
+con
+
+\begin{equation}
+T=\mathbf u\cdot(\mathbf v\times\mathbf w)
+\end{equation}
+
+y
+
+\begin{equation}
+D=1+\mathbf u\cdot\mathbf v+
+\mathbf v\cdot\mathbf w+
+\mathbf w\cdot\mathbf u,
+\end{equation}
+
+donde \(\mathbf u,\mathbf v,\mathbf w\) son los tres espines unitarios que forman el triángulo.
+
+La función \texttt{2arctan} permite determinar correctamente el cuadrante del ángulo sólido, teniendo en cuenta tanto el signo del numerador como el del denominador.
+
+Como cada placa está formada entonces por dos triángulos y su contribución a la carga topológica es\\
+
+\(
+q_{i,j}=\frac{\Omega_1+\Omega_2}{4\pi}.
+\)\\
+
+Finalmente, la carga topológica total se obtiene sumando las contribuciones de todas las placas:\\
+
+\(
+Q=\sum_{i,j}q_{i,j}.
+\)\\
+
+El método de diferencias finitas parte directamente de la expresión continua, mientras que el de Berg y Lüscher utiliza una construcción geométrica adaptada a la red discreta y siempre nos devuelve un número entero por lo que es mucho más intuitiva para el análisis. Se realiza también un gráfico que compara los resultados de ambos métodos cuando se le aplican diferentes valores de un campo \(B\) a la CI. 
+
+\subsubsection{Clasificación de las configuraciones}
+
+Para identificar las configuraciones obtenidas se implementó una función que clasifica los resultados según el valor de la carga topológica calculada. Idealmente, un skyrmion aislado presenta una carga topológica \(Q=\pm1\), mientras que una configuración que colapso presenta \(Q=0\).
+
+Sin embargo, debido a la discretización espacial y a los errores numéricos asociados al cálculo, no siempre se obtienen valores exactamente enteros. Por este motivo, se introduce una tolerancia \(\varepsilon_Q\), que permite clasificar los resultados según su proximidad a los valores esperados.
+
+En particular, se consideran las siguientes categorías:
+
+\begin{itemize}
+    \item \(Q\simeq +1\)
+    \item \(Q\simeq -1\)
+    \item \(Q\simeq 0\)
+    \item Otro: configuración cuya carga no se encuentra suficientemente cerca de ninguno de los valores anteriores.
+\end{itemize}
+
+También se asigna un color a cada categoría para identificarla en los gráficos posteriores. Se reserva una categoría adicional para las simulaciones que no alcanzaron el criterio de convergencia, ya que en esos casos no se considera adecuado interpretar la configuración final como un estado de equilibrio.
+
+\subsection{Barrido del campo magnético}
+
+Se propone estudiar cómo cambia la configuración de equilibrio de un skyrmion al modificar el campo magnético externo al que es sometido la CI. Para ello, partimos de una configuración inicial construida mediante el anzat del minimizador, utilizando una red de \(N\times N\) sitios, con \(N=64\), un radio semilla \(R_0\) y una helicidad fija \(\gamma\). 
+
+En esta primera exploración se mantienen fijos los parámetros de interacción \(D/J\) y se modifica el campo magnético \(B\). Para cada valor del campo (para la misma CI) se realiza una minimización de la energía del sistema mediante la función \texttt{minimizar\_tablero}. Se establece también una tolerancia de convergencia y un máximo de barridos de la red.
+
+Una vez obtenida la configuración final, se calcula su carga topológica y se la clasifica utilizando el procedimiento descripto en la sección anterior. Para cada valor de campo se registran:
+
+\begin{itemize}
+    \item El campo magnético aplicado \(B\).
+    \item La carga topológica final \(Q\).
+    \item La energía final del sistema.
+    \item El torque final.
+    \item La categoría topológica de la configuración. 
+    \item Si la simulación alcanzó o no la convergencia.
+\end{itemize}
+
+\subsubsection{Representación de los resultados}
+
+Los resultados se representan mediante un gráfico de la carga topológica clasificada en función del campo magnético. Para ello, cada configuración se representa como un punto ubicado en la posición correspondiente a su valor de \(B\). \\
+
+La coordenada vertical no representa una magnitud física, sino que se utiliza únicamente para visualizar y distinguir las distintas categorías. Se emplea un color diferente para cada tipo de configuración, permitiendo identificar rápidamente en qué condiciones se obtienen.
+
+Finalmente, los resultados se almacenan en un archivo CSV para poder recuperarlos y utilizarlos sin repetir las simulaciones.
+
+\subsubsection{Simulaciones a partir de configuraciones iniciales aleatorias}
+
+DEJENME YO SÉ QUE PUEDO HACE ALGO CON ESTO. UWU
+
+Como complemento al estudio anterior, se implementó un segundo procedimiento de simulación en el que las configuraciones iniciales de espines no se construyen mediante un ansatz de skyrmion, sino que se generan aleatoriamente.
+
+La motivación de este procedimiento es explorar si, existe un "diagrama de fase" que nos diferencie en que regiones y bajo que condiciones es posible encontrar un skyrmion.
+
+Para construir cada configuración inicial se generan vectores aleatorios de tres componentes, utilizando una distribución normal. Posteriormente, cada vector se normaliza para garantizar que todos los espines tengan módulo unitario:
+
+\[
+|\mathbf S_{i,j}|=1.
+\]
+
+Se fija una semilla para el generador de números aleatorios (
+\texttt{rng = np.random.default\_rng(42)}
+). Esto permite reproducir las mismas configuraciones aleatorias en distintas ejecuciones del programa, para poder comparar resultados.
+
+\subsubsection{Minimización y caracterización}
+
+Se realizan simulaciones independientes. En cada una se genera una nueva configuración inicial aleatoria y se ejecuta el procedimiento de minimización de la energía. Al igual que en el barrido anterior, se utiliza el torque final como criterio de convergencia, con una tolerancia y un máximo de barridos.
+
+Una vez finalizada cada simulación, se calcula la carga topológica de la configuración obtenida y se determina su categoría. También se registran la energía y el torque finales, junto con los parámetros utilizados en la simulación.
+
+\subsubsection{Representación de los resultados}
+
+Para visualizar los resultados se construyen dos gráficos complementarios. En primer lugar, se representa la carga topológica clasificada en función del campo magnético. Esto permite observar qué tipos de configuraciones aparecen al modificar las condiciones de simulación. 
+En segundo lugar, se representa la carga topológica \(Q\) en función del campo magnético \(B\), sin reducirla a categorías. De esta manera se conserva la información numérica del cálculo y se puede observar cuánto se aproxima cada resultado a los valores topológicos esperados.
+
+En ambos gráficos se mantiene el mismo código de colores utilizado anteriormente, de modo que las categorías sean directamente comparables. (Creo que me explique para el orto pero juro que tiene sentido)
 
 
 \printbibliography
